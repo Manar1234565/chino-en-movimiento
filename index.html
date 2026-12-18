@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chino en movimiento mecha</title>
-<meta name="description" content="Web interactiva en español para empezar con el chino mandarín: 50 verbos animados, 50 nombres y un constructor de frases. Dedicada a Nick Wildemans.">
+<meta name="description" content="Web interactiva en español para empezar con el chino mandarín: 100 verbos animados, 100 nombres y un constructor de frases. Dedicada a Nick Wildemans.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1b1512,#fff6e8);--soft:light-dark(#f3efe9,#26201c);--mut:light-dark(#675d56,#b9ada2);--red:#5a2bb8;--blue:#0e7350;--yel:#ff8f2a;--k:#150b24;--zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -92,7 +92,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 <style>
 .gs{display:grid;gap:26px}.gs h3{font-size:22px;font-weight:700;margin-bottom:8px}.cw{display:flex;flex-wrap:wrap;gap:8px}.cw button{background:var(--soft);border-radius:16px;padding:6px 14px;line-height:1.25;text-align:center}.cw b{font:700 25px/1.25 var(--zh);display:block}.cw i{font-style:normal;font-weight:700}.cw span{display:block;font-size:15px;color:var(--mut)}.cw button:hover{background:var(--ink);color:var(--bg)}.cw button:hover span{color:inherit}
 </style>
-<section class="band" id="basicas"><div class="in"><h2>Las piezas pequeñas que lo unen todo</h2><p class="lead">Con estas palabras, 50 verbos y 50 nombres ya puedes preguntar, negar, contar y saludar.</p><div class="gs" id="gs"></div></div></section>
+<section class="band" id="basicas"><div class="in"><h2>Las piezas pequeñas que lo unen todo</h2><p class="lead">Con estas palabras, 100 verbos y 100 nombres ya puedes preguntar, negar, contar y saludar.</p><div class="gs" id="gs"></div></div></section>
 <style>
 #orden{background:var(--red);color:#fff}.st{display:grid;gap:12px}.st button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:4px 28px;align-items:center;text-align:left;width:100%;border-radius:22px;padding:14px 18px;background:#b3220f}.st button:hover{background:#9c1b0a}.st .ts{display:flex;flex-wrap:wrap;gap:6px}.st .v{--c:#b6f23c;--t:#150b24}.st .m{--c:#1b1512;--t:#fff}.st strong{display:block;font-size:19px;line-height:1.25}.st p{font-size:16px;line-height:1.35}
 @media(max-width:700px){.st button{grid-template-columns:minmax(0,1fr)}}
@@ -144,21 +144,21 @@ footer h2 .zh{font-weight:900;color:#b6f23c}footer .dd{font-size:20px;margin:8px
 <script>{
 /* ---------- vocabulario ---------- */
 // verbo: hanzi|pinyin|español|grupo|formas|objetos|ejemplo(sujeto,modo,objeto,cantidad,tiempo)|flags
-// flags: r=objeto obligatorio  s=estado (solo admite 不)  p=sin 在 progresivo  h=admite 会  q=admite cantidad  d=objeto con artículo  a=prep. a  c=prep. con
+// flags: l=objeto con artículo y en plural  r=objeto obligatorio  s=estado (solo admite 不)  p=sin 在 progresivo  h=admite 会  q=admite cantidad  d=objeto con artículo  a=prep. a  c=prep. con
 const V0=`跑|pǎo|correr|Cuerpo|correr||我,在,,0,现在|h
 走|zǒu|caminar|Cuerpo|caminar||我们,,,0,每天|
 跳|tiào|saltar|Cuerpo|saltar||她,在,,0,|
-坐|zuò|sentarse; ir en (transporte)|Cuerpo|me siento,te sientas,se sienta,nos sentamos,se sientan,sentar$,sentándo$|飞机 火车 车|我,,飞机,0,明天|p
+坐|zuò|sentarse; ir en (transporte)|Cuerpo|me siento,te sientas,se sienta,nos sentamos,se sientan,sentar$,sentándo$|飞机 火车 车 公共汽车 出租车 船|我,,飞机,0,明天|p
 站|zhàn|estar de pie|Cuerpo|estoy de pie,estás de pie,está de pie,estamos de pie,están de pie,estar de pie,estando de pie||他,不,,0,|p
 睡觉|shuìjiào|dormir|Día a día|duermo,duermes,duerme,dormimos,duermen,dormir,durmiendo||她,想,,0,|
 起床|qǐchuáng|levantarse|Día a día|me levanto,te levantas,se levanta,nos levantamos,se levantan,levantar$,levantándo$||我,不,,0,现在|p
-吃|chī|comer|Día a día|comer|苹果 香蕉 米饭 面条 面包 鸡蛋 鱼 蛋糕 包子 西瓜|我,,苹果,0,每天|rq
-喝|hē|beber|Día a día|beber|茶 水 牛奶 咖啡|他,想,茶,1,|rq
-洗|xǐ|lavar|Día a día|lavar|衣服 苹果 杯子 狗 车|我,在,衣服,0,|rd
-穿|chuān|ponerse (ropa)|Día a día|me pongo,te pones,se pone,nos ponemos,se ponen,poner$,poniéndo$|鞋 衣服|她,在,鞋,0,|rd
-做|zuò|hacer, preparar|Día a día|hago,haces,hace,hacemos,hacen,hacer,haciendo|蛋糕 包子 面条 米饭 面包|我们,在,包子,0,|rqh
+吃|chī|comer|Día a día|comer|苹果 香蕉 米饭 面条 面包 鸡蛋 鱼 蛋糕 包子 西瓜 饺子 橙子 葡萄 草莓 饼干 西红柿 冰淇淋 糖|我,,苹果,0,每天|rq
+喝|hē|beber|Día a día|beber|茶 水 牛奶 咖啡 果汁 可乐 汤|他,想,茶,1,|rq
+洗|xǐ|lavar|Día a día|lavar|衣服 苹果 杯子 狗 车 盘子 袜子|我,在,衣服,0,|rd
+穿|chuān|ponerse (ropa)|Día a día|me pongo,te pones,se pone,nos ponemos,se ponen,poner$,poniéndo$|鞋 衣服 裤子 裙子 袜子|她,在,鞋,0,|rd
+做|zuò|hacer, preparar|Día a día|hago,haces,hace,hacemos,hacen,hacer,haciendo|蛋糕 包子 面条 米饭 面包 饺子 汤|我们,在,包子,0,|rqh
 打扫|dǎsǎo|limpiar, barrer|Día a día|limpiar|房间 学校|他,不,房间,0,今天|d
-看|kàn|mirar, ver|Aprender|mirar|电视 书 手机 猫 狗 鸟 熊猫 花 月亮|我,在,电视,0,|d
+看|kàn|mirar, ver|Aprender|mirar|电视 书 手机 猫 狗 鸟 熊猫 花 月亮 猴子 蝴蝶 兔子 马 老虎 星星 云 山 照片 地图|我,在,电视,0,|d
 听|tīng|escuchar|Aprender|escuchar|吉他 中文|她,在,吉他,0,|d
 说|shuō|hablar, decir|Aprender|hablar|中文|我,会,中文,0,|h
 读|dú|leer (en voz alta)|Aprender|leo,lees,lee,leemos,leen,leer,leyendo|书 汉字|他,在,书,1,|qh
@@ -166,25 +166,25 @@ const V0=`跑|pǎo|correr|Cuerpo|correr||我,在,,0,现在|h
 学习|xuéxí|estudiar|Aprender|estudiar|中文|我们,,中文,0,每天|
 想|xiǎng|pensar; echar de menos|Aprender|pienso,piensas,piensa,pensamos,piensan,pensar,pensando|家 妈妈|我,,妈妈,0,|rsp
 工作|gōngzuò|trabajar|Aprender|trabajar||她,在,,0,现在|
-画|huà|dibujar|Aprender|dibujar|花 树 猫 狗 熊猫 太阳 鸟 家|她,在,花,1,|qh
-来|lái|venir|Ir y venir|vengo,vienes,viene,venimos,vienen,venir,viniendo|学校 商店|他们,不,学校,0,明天|pa
-去|qù|ir|Ir y venir|voy,vas,va,vamos,van,ir,yendo|商店 学校|我,要,商店,0,明天|rpa
+画|huà|dibujar|Aprender|dibujar|花 树 猫 狗 熊猫 太阳 鸟 家 猪 蝴蝶 云 山 星星 兔子 大象 马|她,在,花,1,|qh
+来|lái|venir|Ir y venir|vengo,vienes,viene,venimos,vienen,venir,viniendo|学校 商店 公园|他们,不,学校,0,明天|pa
+去|qù|ir|Ir y venir|voy,vas,va,vamos,van,ir,yendo|商店 学校 公园 饭店 超市 图书馆|我,要,商店,0,明天|rpa
 回|huí|volver|Ir y venir|vuelvo,vuelves,vuelve,volvemos,vuelven,volver,volviendo|家 学校|我,想,家,0,|rpa
-进|jìn|entrar|Ir y venir|entro en,entras en,entra en,entramos en,entran en,entrar en,entrando en|学校 商店|他们,,学校,0,|rpd
-等|děng|esperar|Ir y venir|esperar|火车 车 飞机|我们,在,火车,0,|d
+进|jìn|entrar|Ir y venir|entro en,entras en,entra en,entramos en,entran en,entrar en,entrando en|学校 商店 图书馆 超市 饭店|他们,,学校,0,|rpd
+等|děng|esperar|Ir y venir|esperar|火车 车 飞机 公共汽车 出租车|我们,在,火车,0,|d
 骑|qí|montar (en bici)|Ir y venir|monto en,montas en,monta en,montamos en,montan en,montar en,montando en|自行车|他,会,自行车,0,|rhb
 飞|fēi|volar|Ir y venir|vuelo,vuelas,vuela,volamos,vuelan,volar,volando||我,想,,0,|
-拿|ná|coger, llevar en la mano|Manos|cojo,coges,coge,cogemos,cogen,coger,cogiendo|伞 背包 书 筷子 手机 花|他,,伞,1,|rqdp
-放|fàng|poner, dejar (en un sitio)|Manos|pongo,pones,pone,ponemos,ponen,poner,poniendo|书 花 杯子 苹果 电脑 灯|我,,花,1,|rqdp
-给|gěi|dar|Manos|$i doy,$i das,$i da,$i damos,$i dan,dar$i,dándo$i|礼物 花 书 苹果 钱 包子|我,,礼物,1,|rqp
-开|kāi|abrir; encender; conducir|Manos|abrir|门 灯 电视 电脑 车|她,,门,0,|rdh
-关|guān|cerrar; apagar|Manos|cierro,cierras,cierra,cerramos,cierran,cerrar,cerrando|门 灯 电视 电脑|他,,门,0,|rd
+拿|ná|coger, llevar en la mano|Manos|cojo,coges,coge,cogemos,cogen,coger,cogiendo|伞 背包 书 筷子 手机 花 字典 本子 钥匙 气球 盘子|他,,伞,1,|rqdp
+放|fàng|poner, dejar (en un sitio)|Manos|pongo,pones,pone,ponemos,ponen,poner,poniendo|书 花 杯子 苹果 电脑 灯 本子 字典 盘子 钥匙 照片|我,,花,1,|rqdp
+给|gěi|dar|Manos|$i doy,$i das,$i da,$i damos,$i dan,dar$i,dándo$i|礼物 花 书 苹果 钱 包子 糖 气球 照片 信 橙子|我,,礼物,1,|rqp
+开|kāi|abrir; encender; conducir|Manos|abrir|门 灯 电视 电脑 车 冰箱|她,,门,0,|rdh
+关|guān|cerrar; apagar|Manos|cierro,cierras,cierra,cerramos,cierran,cerrar,cerrando|门 灯 电视 电脑 冰箱|他,,门,0,|rd
 推|tuī|empujar|Manos|empujar|车 自行车 桌子 椅子 床|他们,在,车,0,|rd
-找|zhǎo|buscar|Manos|buscar|手机 猫 狗 钱 鞋 帽子 铅笔 书 椅子|我,在,手机,0,|rd
-买|mǎi|comprar|Manos|comprar|衣服 米饭 面包 牛奶 西瓜 鱼 鞋 帽子 床 桌子 椅子 电视 电脑 手机 杯子 筷子 伞 背包 铅笔 灯|她,想,衣服,0,|rq
-卖|mài|vender|Manos|vender|香蕉 苹果 西瓜 鱼 花 包子 衣服 鞋 帽子 伞 车 自行车|他,,香蕉,0,|rq
+找|zhǎo|buscar|Manos|buscar|手机 猫 狗 钱 鞋 帽子 铅笔 书 椅子 钥匙 眼镜 袜子 本子|我,在,手机,0,|rd
+买|mǎi|comprar|Manos|comprar|衣服 米饭 面包 牛奶 西瓜 鱼 鞋 帽子 床 桌子 椅子 电视 电脑 手机 杯子 筷子 伞 背包 铅笔 灯 本子 字典 冰淇淋 风筝 气球 裤子 裙子 袜子 围巾 眼镜 手表 沙发 冰箱 盘子|她,想,衣服,0,|rq
+卖|mài|vender|Manos|vender|香蕉 苹果 西瓜 鱼 花 包子 衣服 鞋 帽子 伞 车 自行车 橙子 草莓 葡萄 饺子 冰淇淋 气球|他,,香蕉,0,|rq
 打电话|dǎ diànhuà|llamar por teléfono|Ocio y emociones|llamo por teléfono,llamas por teléfono,llama por teléfono,llamamos por teléfono,llaman por teléfono,llamar por teléfono,llamando por teléfono||她,在,,0,|
-玩|wán|jugar|Ocio y emociones|juego,juegas,juega,jugamos,juegan,jugar,jugando|球 手机 电脑|他们,在,球,0,|dc
+玩|wán|jugar|Ocio y emociones|juego,juegas,juega,jugamos,juegan,jugar,jugando|球 手机 电脑 风筝 气球|他们,在,球,0,|dc
 唱歌|chànggē|cantar|Ocio y emociones|cantar||她,会,,0,|h
 跳舞|tiàowǔ|bailar|Ocio y emociones|bailar||我们,在,,0,|h
 游泳|yóuyǒng|nadar|Ocio y emociones|nadar||你,会,,0,|h
@@ -192,9 +192,59 @@ const V0=`跑|pǎo|correr|Cuerpo|correr||我,在,,0,现在|h
 笑|xiào|reír|Ocio y emociones|me río,te ríes,se ríe,nos reímos,se ríen,reír$,riéndo$||他们,在,,0,|
 哭|kū|llorar|Ocio y emociones|llorar||他,不,,0,|
 爱|ài|amar, querer a alguien|Ocio y emociones|amo,amas,ama,amamos,aman,amar,amando|妈妈 猫 狗 熊猫|我,,妈妈,0,|rs
-喜欢|xǐhuan|gustar|Ocio y emociones|gustar|猫 狗 熊猫 茶 咖啡 蛋糕 西瓜 鱼 花 吉他 中文|你,,熊猫,0,|rs
-要|yào|querer (algo)|Ocio y emociones|quiero,quieres,quiere,queremos,quieren,querer,queriendo|包子 茶 水 咖啡 蛋糕 面条 苹果 书 伞 礼物|我,,包子,2,|rsq
-有|yǒu|tener|Ocio y emociones|tengo,tienes,tiene,tenemos,tienen,tener,teniendo|猫 狗 书 钱 手机 车 自行车 伞 家 礼物 吉他|我,,猫,1,|rsq`;
+喜欢|xǐhuan|gustar|Ocio y emociones|gustar|猫 狗 熊猫 茶 咖啡 蛋糕 西瓜 鱼 花 吉他 中文 草莓 冰淇淋 兔子 大象 猴子 蝴蝶 饺子|你,,熊猫,0,|rs
+要|yào|querer (algo)|Ocio y emociones|quiero,quieres,quiere,queremos,quieren,querer,queriendo|包子 茶 水 咖啡 蛋糕 面条 苹果 书 伞 礼物 冰淇淋 果汁 可乐 饺子 气球 糖|我,,包子,2,|rsq
+有|yǒu|tener|Ocio y emociones|tengo,tienes,tiene,tenemos,tienen,tener,teniendo|猫 狗 书 钱 手机 车 自行车 伞 家 礼物 吉他 兔子 字典 手表 眼镜 钥匙|我,,猫,1,|rsq
+爬|pá|escalar, trepar|Cuerpo|escalar|山 树|我们,要,山,0,明天|dh
+躺|tǎng|tumbarse|Cuerpo|me tumbo,te tumbas,se tumba,nos tumbamos,se tumban,tumbar$,tumbándo$||我,想,,0,现在|p
+休息|xiūxi|descansar|Cuerpo|descansar||我们,想,,0,现在|
+散步|sànbù|pasear|Cuerpo|pasear||我们,,,0,每天|
+运动|yùndòng|hacer deporte|Cuerpo|hago deporte,haces deporte,hace deporte,hacemos deporte,hacen deporte,hacer deporte,haciendo deporte||她,,,0,每天|
+转圈|zhuànquān|dar vueltas|Cuerpo|doy vueltas,das vueltas,da vueltas,damos vueltas,dan vueltas,dar vueltas,dando vueltas||她,在,,0,|
+刷牙|shuāyá|cepillarse los dientes|Día a día|me cepillo los dientes,te cepillas los dientes,se cepilla los dientes,nos cepillamos los dientes,se cepillan los dientes,cepillar$ los dientes,cepillándo$ los dientes||我,,,0,每天|
+洗澡|xǐzǎo|ducharse, bañarse|Día a día|me ducho,te duchas,se ducha,nos duchamos,se duchan,duchar$,duchándo$||他,在,,0,|
+做饭|zuòfàn|cocinar|Día a día|cocinar||她,会,,0,|h
+切|qiē|cortar|Día a día|cortar|西瓜 西红柿 橙子 面包 蛋糕|我,在,西瓜,0,|rdq
+戴|dài|ponerse, llevar (gafas, gorra…)|Día a día|me pongo,te pones,se pone,nos ponemos,se ponen,poner$,poniéndo$|眼镜 帽子 手表 围巾|她,在,眼镜,0,|rd
+脱|tuō|quitarse (ropa)|Día a día|me quito,te quitas,se quita,nos quitamos,se quitan,quitar$,quitándo$|鞋 袜子 帽子 围巾 衣服|他,在,鞋,0,|rd
+擦|cā|limpiar (frotando)|Día a día|limpiar|窗户 黑板 桌子 车 眼镜|我,在,窗户,0,|rd
+用|yòng|usar|Día a día|usar|筷子 电脑 手机 字典 铅笔 钥匙|你,会,筷子,0,|rdh
+喂|wèi|dar de comer|Día a día|doy de comer,das de comer,da de comer,damos de comer,dan de comer,dar de comer,dando de comer|兔子 猫 狗 鸟 鸭子 马 牛 猴子 大象 熊猫 鱼|我,在,兔子,0,|rda
+教|jiāo|enseñar|Aprender|enseñar|中文 汉字|她,在,中文,0,|rh
+考试|kǎoshì|hacer un examen|Aprender|hago un examen,haces un examen,hace un examen,hacemos un examen,hacen un examen,hacer un examen,haciendo un examen||我们,,,0,明天|p
+数|shǔ|contar|Aprender|cuento,cuentas,cuenta,contamos,cuentan,contar,contando|星星 鸭子 钱 苹果 气球|她,在,星星,0,|rlh
+懂|dǒng|entender|Aprender|entiendo,entiendes,entiende,entendemos,entienden,entender,entendiendo|中文|我,不,中文,0,|s
+上课|shàngkè|tener clase|Aprender|tengo clase,tienes clase,tiene clase,tenemos clase,tienen clase,tener clase,teniendo clase||我们,,,0,明天|p
+出去|chūqu|salir|Ir y venir|salgo,sales,sale,salimos,salen,salir,saliendo||我,想,,0,今天|p
+上|shàng|subir (a)|Ir y venir|subir|公共汽车 出租车 火车 飞机 船 山|我们,,公共汽车,0,|rpda
+下|xià|bajar (de)|Ir y venir|bajo de,bajas de,baja de,bajamos de,bajan de,bajar de,bajando de|出租车 公共汽车 火车 飞机 船 山|他,,出租车,0,|rpd
+带|dài|llevar (contigo)|Ir y venir|llevar|伞 背包 钥匙 手机 钱 书 礼物 狗|我,要,伞,0,明天|rdq
+搬|bān|mover, cargar|Manos|muevo,mueves,mueve,movemos,mueven,mover,moviendo|沙发 桌子 椅子 冰箱 床 电视|他们,在,沙发,0,|rdq
+接|jiē|coger (al vuelo); recoger|Manos|cojo,coges,coge,cogemos,cogen,coger,cogiendo|球 妈妈|她,在,球,0,|rdh
+扔|rēng|lanzar, tirar|Manos|lanzar|球 鞋 苹果 帽子|他,在,球,0,|rd
+敲|qiāo|llamar (a la puerta), golpear|Manos|llamo a,llamas a,llama a,llamamos a,llaman a,llamar a,llamando a|门 窗户|他,在,门,0,|rd
+挂|guà|colgar|Manos|cuelgo,cuelgas,cuelga,colgamos,cuelgan,colgar,colgando|照片 地图 钟 衣服 帽子|我,在,照片,0,|rdq
+抱|bào|abrazar; llevar en brazos|Manos|abrazar|兔子 猫 狗 熊猫 大象 妈妈 礼物|她,在,兔子,0,|rd
+摸|mō|tocar, acariciar|Manos|acariciar|马 猫 狗 兔子 熊猫 大象|他,在,马,0,|rd
+修|xiū|arreglar|Manos|arreglar|自行车 车 电脑 手机 钟 手表 椅子 灯 电视 冰箱|他,会,自行车,0,|rdh
+种|zhòng|plantar|Manos|plantar|树 花 草莓 西红柿|我们,在,树,0,|rq
+浇|jiāo|regar|Manos|riego,riegas,riega,regamos,riegan,regar,regando|花 树 草莓 西红柿|她,在,花,0,|rl
+借|jiè|pedir prestado|Manos|pido prestado,pides prestado,pide prestado,pedimos prestado,piden prestado,pedir prestado,pidiendo prestado|书 字典 伞 自行车 钱 铅笔|我,想,书,1,|rqd
+还|huán|devolver|Manos|devuelvo,devuelves,devuelve,devolvemos,devuelven,devolver,devolviendo|书 字典 伞 自行车 钱|他,要,书,0,明天|rdp
+寄|jì|enviar (por correo)|Manos|envío,envías,envía,enviamos,envían,enviar,enviando|信 礼物 照片|我,要,信,1,明天|rq
+拍照|pāizhào|hacer fotos|Ocio y emociones|hago fotos,haces fotos,hace fotos,hacemos fotos,hacen fotos,hacer fotos,haciendo fotos||她,在,,0,|h
+吹|chuī|soplar; inflar|Ocio y emociones|soplar|气球|我,在,气球,0,|q
+弹|tán|tocar (un instrumento)|Ocio y emociones|tocar|吉他|他,会,吉他,0,|rdh
+钓鱼|diàoyú|pescar|Ocio y emociones|pescar||我们,想,,0,明天|h
+滑冰|huábīng|patinar|Ocio y emociones|patinar||她,会,,0,|h
+滑雪|huáxuě|esquiar|Ocio y emociones|esquío,esquías,esquía,esquiamos,esquían,esquiar,esquiando||他们,想,,0,|h
+划船|huáchuán|remar|Ocio y emociones|remar||我们,在,,0,|h
+跳绳|tiàoshéng|saltar a la comba|Ocio y emociones|salto a la comba,saltas a la comba,salta a la comba,saltamos a la comba,saltan a la comba,saltar a la comba,saltando a la comba||她,会,,0,|h
+聊天|liáotiān|charlar|Ocio y emociones|charlar||他们,在,,0,|
+做梦|zuòmèng|soñar|Ocio y emociones|sueño,sueñas,sueña,soñamos,sueñan,soñar,soñando||她,在,,0,|
+生气|shēngqì|enfadarse|Ocio y emociones|me enfado,te enfadas,se enfada,nos enfadamos,se enfadan,enfadar$,enfadándo$||他,不,,0,|p
+害怕|hàipà|tener miedo|Ocio y emociones|tengo miedo,tienes miedo,tiene miedo,tenemos miedo,tienen miedo,tener miedo,teniendo miedo|老虎 狗 猫 大象 猴子|我,,老虎,0,|sla
+帮助|bāngzhù|ayudar|Ocio y emociones|ayudar|妈妈|我,想,妈妈,0,|`;
 // sustantivo: hanzi|pinyin|clasificador|py|singular|plural|género|flag|grupo|ejemplo verbo|(unidad sing;plural;género)
 // flag: x=incontable  P=siempre plural  u=único
 const N0=`苹果|píngguǒ|个|gè|manzana|manzanas|f||Comida|吃
@@ -246,7 +296,57 @@ const N0=`苹果|píngguǒ|个|gè|manzana|manzanas|f||Comida|吃
 花|huā|朵|duǒ|flor|flores|f||Naturaleza|给
 树|shù|棵|kē|árbol|árboles|m||Naturaleza|画
 太阳|tàiyang|个|gè|sol|soles|m|uz|Naturaleza|画
-月亮|yuèliang|个|gè|luna|lunas|f|uz|Naturaleza|看`;
+月亮|yuèliang|个|gè|luna|lunas|f|uz|Naturaleza|看
+饺子|jiǎozi|个|gè|jiaozi|jiaozi|m||Comida|吃
+橙子|chéngzi|个|gè|naranja|naranjas|f||Comida|吃
+葡萄|pútao|串|chuàn|uvas|uvas|f|P|Comida|吃|racimo de uvas;racimos de uvas;m
+草莓|cǎoméi|颗|kē|fresa|fresas|f||Comida|种
+冰淇淋|bīngqílín|个|gè|helado|helados|m||Comida|要
+饼干|bǐnggān|块|kuài|galleta|galletas|f||Comida|吃
+汤|tāng|碗|wǎn|sopa|sopa|f|x|Comida|喝|bol de sopa;boles de sopa;m
+西红柿|xīhóngshì|个|gè|tomate|tomates|m||Comida|切
+糖|táng|块|kuài|caramelo|caramelos|m||Comida|给
+果汁|guǒzhī|杯|bēi|zumo|zumo|m|x|Bebida|喝|vaso de zumo;vasos de zumo;m
+可乐|kělè|瓶|píng|cola|cola|f|x|Bebida|喝|botella de cola;botellas de cola;f
+兔子|tùzi|只|zhī|conejo|conejos|m|n|Animales|喂
+马|mǎ|匹|pǐ|caballo|caballos|m|n|Animales|摸
+牛|niú|头|tóu|vaca|vacas|f|n|Animales|喂
+猪|zhū|头|tóu|cerdo|cerdos|m|n|Animales|画
+鸭子|yāzi|只|zhī|pato|patos|m|n|Animales|数
+老虎|lǎohǔ|只|zhī|tigre|tigres|m|n|Animales|害怕
+猴子|hóuzi|只|zhī|mono|monos|m|n|Animales|看
+大象|dàxiàng|头|tóu|elefante|elefantes|m|n|Animales|抱
+蝴蝶|húdié|只|zhī|mariposa|mariposas|f|n|Animales|画
+本子|běnzi|本|běn|cuaderno|cuadernos|m||Estudio|买
+字典|zìdiǎn|本|běn|diccionario|diccionarios|m||Estudio|用
+黑板|hēibǎn|块|kuài|pizarra|pizarras|f||Estudio|擦
+地图|dìtú|张|zhāng|mapa|mapas|m||Estudio|挂
+沙发|shāfā|张|zhāng|sofá|sofás|m||Casa|搬
+窗户|chuānghu|扇|shàn|ventana|ventanas|f||Casa|擦
+钟|zhōng|个|gè|reloj de pared|relojes de pared|m||Casa|修
+冰箱|bīngxiāng|台|tái|nevera|neveras|f||Casa|开
+盘子|pánzi|个|gè|plato|platos|m||Casa|洗
+钥匙|yàoshi|把|bǎ|llave|llaves|f||Cosas|找
+照片|zhàopiàn|张|zhāng|foto|fotos|f||Cosas|挂
+信|xìn|封|fēng|carta|cartas|f||Cosas|寄
+气球|qìqiú|个|gè|globo|globos|m||Cosas|吹
+风筝|fēngzheng|个|gè|cometa|cometas|f||Cosas|玩
+手表|shǒubiǎo|块|kuài|reloj|relojes|m||Cosas|戴
+眼镜|yǎnjìng|副|fù|gafas|gafas|f|P|Ropa|戴|par de gafas;pares de gafas;m
+裤子|kùzi|条|tiáo|pantalón|pantalones|m||Ropa|穿
+裙子|qúnzi|条|tiáo|falda|faldas|f||Ropa|穿
+袜子|wàzi|双|shuāng|calcetines|calcetines|m|P|Ropa|脱|par de calcetines;pares de calcetines;m
+围巾|wéijīn|条|tiáo|bufanda|bufandas|f||Ropa|戴
+公园|gōngyuán|座|zuò|parque|parques|m||Lugares|去
+饭店|fàndiàn|家|jiā|restaurante|restaurantes|m||Lugares|去
+超市|chāoshì|家|jiā|supermercado|supermercados|m||Lugares|去
+图书馆|túshūguǎn|个|gè|biblioteca|bibliotecas|f||Lugares|进
+公共汽车|gōnggòng qìchē|辆|liàng|autobús|autobuses|m||Transporte|上
+出租车|chūzūchē|辆|liàng|taxi|taxis|m||Transporte|下
+船|chuán|条|tiáo|barco|barcos|m||Transporte|坐
+星星|xīngxing|颗|kē|estrella|estrellas|f||Naturaleza|数
+山|shān|座|zuò|montaña|montañas|f||Naturaleza|爬
+云|yún|朵|duǒ|nube|nubes|f||Naturaleza|画`;
 const X0=`中文|Zhōngwén||||chino|chino|m|xzw
 汉字|Hànzì|个|gè|carácter chino|caracteres chinos|m|z
 妈妈|māma|个|gè|mamá|mamá|f|xzn
@@ -269,10 +369,10 @@ function forms(f){
 }
 const tone=p=>{const m=p.normalize('NFD').match(/[̄́̌̀]/);return m?{'̄':1,'́':2,'̌':3,'̀':4}[m[0]]:0};
 const art=n=>n.k.includes('P')?(n.ge==='f'?'las ':'los '):n.k.includes('e')||n.ge==='m'?'el ':'la ';
-const contr=s=>s.replace(/\ba el /,'al ');
-const OV={看书:{f:byV.读.f,d:'g'},开车:{f:'conduzco,conduces,conduce,conducimos,conducen,conducir,conduciendo',d:''},回家:{d:'=a casa'},想家:{f:'echo de menos,echas de menos,echa de menos,echamos de menos,echan de menos,echar de menos,echando de menos',d:'=el hogar'},想妈妈:{f:'echo de menos,echas de menos,echa de menos,echamos de menos,echan de menos,echar de menos,echando de menos',d:'=a mamá'},爱妈妈:{f:'quiero,quieres,quiere,queremos,quieren,querer,queriendo',d:'=a mamá'},说中文:{d:'=chino'},学习中文:{d:'=chino'},听中文:{d:'=chino'},喜欢中文:{d:'=el chino'}};
+const contr=s=>s.replace(/\ba el /,'al ').replace(/\bde el /,'del ');
+const OV={看书:{f:byV.读.f,d:'g'},开车:{f:'conduzco,conduces,conduce,conducimos,conducen,conducir,conduciendo',d:''},回家:{d:'=a casa'},想家:{f:'echo de menos,echas de menos,echa de menos,echamos de menos,echan de menos,echar de menos,echando de menos',d:'=el hogar'},想妈妈:{f:'echo de menos,echas de menos,echa de menos,echamos de menos,echan de menos,echar de menos,echando de menos',d:'=a mamá'},爱妈妈:{f:'quiero,quieres,quiere,queremos,quieren,querer,queriendo',d:'=a mamá'},说中文:{d:'=chino'},教中文:{d:'=chino'},懂中文:{d:'=chino'},帮助妈妈:{d:'=a mamá'},抱妈妈:{d:'=a mamá'},接妈妈:{f:'recojo,recoges,recoge,recogemos,recogen,recoger,recogiendo',d:'=a mamá'},吹气球:{f:'inflar',d:'g'},喝汤:{f:'tomar'},爬树:{f:'trepo,trepas,trepa,trepamos,trepan,trepar,trepando',d:'=al árbol'},学习中文:{d:'=chino'},听中文:{d:'=chino'},喜欢中文:{d:'=el chino'}};
 for(const o of['灯','电视','电脑']){OV['开'+o]={f:'enciendo,enciendes,enciende,encendemos,encienden,encender,encendiendo',d:'d'};OV['关'+o]={f:'apagar',d:'d'}}
-for(const o of['飞机','火车','车'])OV['坐'+o]={f:'voy en,vas en,va en,vamos en,van en,ir en,yendo en',d:'s'};
+for(const o of['飞机','火车','车','公共汽车','出租车','船'])OV['坐'+o]={f:'voy en,vas en,va en,vamos en,van en,ir en,yendo en',d:'s'};
 // qué combinaciones son chino correcto
 const canM=(v,m)=>m===''||m==='不'?true:v.k.includes('s')?false:m==='在'?!v.k.includes('p'):m==='会'?v.k.includes('h')&&v.hz!=='开'||v.hz==='开':true;
 function fix(c){
@@ -303,14 +403,14 @@ function build(c){
   const ov=OV[c.v+c.o]||{},i=S[2],io=c.s==='你'?'me':'te';
   let F=forms(ov.f||v.f).map(x=>x.replace('$i',io).replace('$',REF[i])),ob='';
   if(n){
-    let d=ov.d!==undefined?ov.d:v.k.includes('b')?'s':/[da]/.test(v.k)?'d':'g';
+    let d=ov.d!==undefined?ov.d:v.k.includes('b')?'s':v.k.includes('l')?'l':/[da]/.test(v.k)?'d':'g';
     if(c.q)ob=(c.q===1?(n.qg==='f'?'una ':'un '):c.q===2?'dos ':'tres ')+(c.q===1?n.qs:n.qp);
-    else if(d[0]==='=')ob=d.slice(1);else if(d==='s')ob=n.s;else if(d==='d'||(d==='g'&&n.k.includes('u')))ob=art(n)+n.s;else if(d==='g')ob=/[xP]/.test(n.k)?n.s:n.p;
+    else if(d[0]==='=')ob=d.slice(1);else if(d==='s')ob=n.s;else if(d==='d'||(d==='g'&&n.k.includes('u')))ob=art(n)+n.s;else if(d==='g')ob=/[xP]/.test(n.k)?n.s:n.p;else if(d==='l')ob=/[xPu]/.test(n.k)?art(n)+n.s:(n.ge==='f'?'las ':'los ')+n.p;
     if(d[0]!=='='){
       if(v.k.includes('a'))ob=contr('a '+ob);
       if(v.k.includes('c'))ob='con '+ob;
       if(v.hz==='爱')ob='a '+(n.ge==='f'?'las ':'los ')+n.p;
-      if(n.k.includes('n')&&c.q===0&&/[看找洗]/.test(v.hz))ob=contr('a '+ob);
+      if(n.k.includes('n')&&c.q===0&&/[看找洗抱摸]/.test(v.hz))ob=contr('a '+ob);
     }
   }
   let es;
@@ -326,6 +426,7 @@ function build(c){
     es=S[1]+' '+vb+(ob?' '+ob:'')+(pre?' en la mesa':'');
   }
   if(c.t)es=TI[c.t][1]+' '+es;
+  es=contr(es).replace(/ de el /g,' del ');
   es=es[0].toUpperCase()+es.slice(1);
   es=c.ask?'¿'+es+'?':es+'.';
   const end=c.ask?'？':'。';
@@ -424,8 +525,68 @@ const MOD={
 MOD.茶杯=()=>{const s=at(steam(),0,.5,0),g=G(La([[.0001,0],[.16,0],[.18,.05],[.3,.2],[.34,.5],[.3,.5],[.26,.22],[.0001,.12]],dbl('#d8301a')),Cy(.3,.28,.02,'#c98a1b',0,.42,0),s);g.userData.tick=s.userData.tick;return g};
 const card=(s,c)=>()=>G(B(1.1,.8,.12,'#ffffff',0,.4,0,.1),label(s,.96,.6,c,'',0,.41,.065));
 MOD.中文=card('中文','#d8301a');MOD.汉字=card('汉字','#2340e6');MOD.妈妈=()=>{const k=new Kid('妈');return k.g};MOD.房间=()=>MOD.家();
+/* ---------- 50 nombres nuevos ---------- */
+const quad=(c,o)=>{const L=o.L||.32,lg=o.lg||c,bw=o.bw||.3,bl=o.bl||.42,y=L+bw*.8;const tail=o.tail?at(o.tail,0,y+.05,-bl-.05):null,head=at(G(o.head),0,y+(o.hy||.28),bl+(o.hz||.12));
+  const g=G(S(bw,c,0,y,0,1,.95,bl/bw*1.25),o.belly?S(bw*.8,o.belly,0,y-.08,.05,.95,.8,bl/bw*1.05):null,[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,z])=>G(Cy(o.lt||.085,(o.lt||.085)*.9,L+.1,lg,x*bw*.6,(L+.1)/2,z*bl*.72),o.hoof?Cy((o.lt||.085)*1.05,(o.lt||.085)*1.05,.07,o.hoof,x*bw*.6,.035,z*bl*.72):null)),o.extra||null,tail,head);
+  g.userData.tick=t=>{head.rotation.x=sn(t*1.3)*.08;head.rotation.y=sn(t*.8)*.2;if(tail)tail.rotation.z=sn(t*(o.tw||6))*.4};return g};
+const star5=(r,q=.45)=>{const s=new T3.Shape();for(let i=0;i<10;i++){const a=PI/2+i*PI/5,d=i%2?r*q:r;i?s.lineTo(Math.cos(a)*d,Math.sin(a)*d):s.moveTo(Math.cos(a)*d,Math.sin(a)*d)}return s};
+const poly=(p)=>{const s=new T3.Shape();p.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));return s};
+const glassM=dbl('#dff3ff',{transparent:true,opacity:.35,roughness:.1,depthWrite:false});
+const recolor=(g,a,b)=>{g.traverse(m=>{if(m.isMesh&&m.material===M(a))m.material=M(b)});return g};
+Object.assign(MOD,{
+饺子:()=>{const d=(x,z,r)=>{const g=G(S(.3,'#fff3d6',0,.13,0,1.15,.6,.62));for(let i=0;i<7;i++){const a=(i-3)*.32;g.add(S(.065,'#f6e4bd',Math.sin(a)*.3,.27+Math.cos(a)*.02-ab(i-3)*.012,0,1,1.3,.6))}return at(R(g,0,r,0),x,.06,z)};return G(Cy(.82,.68,.06,'#fffaf0',0,.03,0),R(To(.76,.03,'#2340e6',0,.07,0),PI/2),d(-.3,-.12,.4),d(.32,-.1,-.3),d(0,.3,.1),R(Cy(.018,.012,1.1,wood2,.55,.4,.25),0,0,.9),R(Cy(.018,.012,1.1,wood2,.57,.4,.35),0,0,.85))},
+橙子:()=>{const h=new T3.Mesh(new T3.SphereGeometry(.36,28,14,0,PI*2,0,PI/2),M('#ff9a1c'));const half=G(h,Cy(.345,.345,.02,'#ffd27a',0,.005,0),Cy(.3,.3,.025,'#ffb340',0,.012,0),[0,1,2,3,4,5,6,7].map(i=>R(B(.3,.03,.02,'#fff0c8',Math.cos(i*PI/4)*.15,.026,Math.sin(i*PI/4)*.15,.005),0,-i*PI/4,0)));h.castShadow=true;return G(S(.46,'#ff9a1c',-.2,.46,-.1,1,.95,1),S(.05,'#9a5a10',-.2,.9,-.1),R(S(.13,'#3f9b3a',-.08,.92,-.1,1.2,.3,.55),0,0,-.4),at(R(half,-1.1,0,.2),.5,.4,.35))},
+葡萄:()=>{const g=G(Cy(.03,.03,.32,wood2,0,1.12,0),R(S(.2,'#3f9b3a',.18,1.12,0,1.2,.3,.7),0,0,-.5));[[0,4],[1,3],[2,3],[3,2],[4,2],[5,1]].forEach(([r,n])=>{for(let i=0;i<n;i++){const a=i/n*PI*2+r*.6,d=n>1?.07*n:0;g.add(S(.13,r%2?'#7a3fc0':'#8e4fd6',Math.cos(a)*d,.95-r*.16,Math.sin(a)*d))}});return g},
+草莓:()=>{const b=(x,z,s,ry)=>{const g=G(La([[.0001,0],[.12,.06],[.26,.26],[.31,.45],[.26,.62],[.12,.68],[.0001,.69]],'#e8243a'),[...Array(18)].map((_,i)=>{const y=.12+(i%6)*.09,a=i*2.4,r=[.13,.21,.27,.3,.29,.24][i%6];return S(.018,'#ffd84a',Math.cos(a)*r,y,Math.sin(a)*r,1,1.5,1)}),[0,1,2,3,4].map(i=>R(S(.12,'#3f9b3a',Math.cos(i*1.26)*.12,.69,Math.sin(i*1.26)*.12,1,.2,.45),0,-i*1.26,.3)),Cy(.02,.02,.14,'#3f9b3a',0,.76,0));return at(R(g,0,ry,0),x,0,z,s)};return G(b(-.22,0,1,0),R(b(.3,.15,.8,1),0,0,0))},
+冰淇淋:()=>{const c=R(Co(.27,.9,'#e0a458',0,.45,0,20),PI,0,0);const g=G(c,[0,1,2,3].map(i=>R(To(.21-i*.05,.012,'#b57a2e',0,.75-i*.17,0),PI/2)),S(.3,'#ff9db8',0,.98,0,1,.9,1),S(.26,'#fff3d6',0,1.32,0,1,.9,1),S(.33,'#ff9db8',0,.88,0,1.03,.25,1.03),S(.07,'#e0281c',0,1.6,0),Tu([[0,1.65,0],[.04,1.75,0],[.1,1.8,0]],.012,'#3f9b3a',8),[0,1,2,3,4].map(i=>B(.06,.02,.02,['#2340e6','#ffc400','#35b04a','#ffffff','#e0281c'][i],Math.cos(i*1.3)*.2,1.36+(i%2)*.1,Math.sin(i*1.3)*.2+.08,.01)));return g},
+饼干:()=>{const k=(y,c,ry)=>{const g=G(Cy(.4,.4,.09,'#d99a4e',0,0,0),[...Array(7)].map((_,i)=>S(.045,'#5b3318',Math.cos(i*1.9)*.25*(i%3?1:.4),.05,Math.sin(i*1.9)*.25*(i%3?1:.4),1,.5,1)));return at(R(g,c,ry,0),0,y,0)};return G(k(.05,0,0),k(.15,0,1),k(.25,0,2),at(R(k(0,0,0),1.25,0,0),.35,.42,.25))},
+汤:()=>{const s=at(steam(),0,.75,0),g=G(bowl('#fffaf0','#e0281c'),Cy(.45,.43,.03,'#f0a030',0,.42,0),[[-.15,.1],[.12,-.12],[.05,.18],[-.2,-.15]].map(([x,z])=>S(.05,'#3f9b3a',x,.44,z,1,.3,1)),S(.1,'#fffaf0',.1,.44,.05,1,.3,1),S(.06,'#ffc400',.1,.46,.05,1,.3,1),R(G(Cy(.025,.02,.45,'#fffaf0',0,.22,0),S(.09,'#fffaf0',0,0,0,1,.35,1.4)),0,0,-.6).translateX(.32).translateY(.42),s);g.userData.tick=s.userData.tick;return g},
+西红柿:()=>{const g=G(S(.48,'#e8302a',0,.44,0,1.05,.85,1.05),S(.12,'#ff6a5a',-.2,.62,.3,1,.6,.5));for(let i=0;i<6;i++)g.add(R(S(.13,'#3f9b3a',Math.cos(i*PI/3)*.1,.82,Math.sin(i*PI/3)*.1,1.3,.15,.4),0,-i*PI/3,0));g.add(Cy(.03,.04,.14,'#3f9b3a',0,.88,0));return g},
+糖:()=>{const c=(x,y,ry,a,b)=>{const g=G(S(.2,a,0,0,0,1.3,1,1),[0,1,2].map(i=>R(To(.18,.035,b,-.13+i*.13,0,0),0,PI/2,0)),R(Co(.14,.22,a,-.34,0,0,10),0,0,PI/2),R(Co(.14,.22,a,.34,0,0,10),0,0,-PI/2));return at(R(g,0,ry,0),x,y,0)};return G(c(-.1,.2,.2,'#ff5b7f','#ffffff'),c(.15,.2,-.7,'#35b04a','#ffffff').translateZ(.3),c(.05,.55,.4,'#ffc400','#e0281c'))},
+果汁:()=>G(La([[.0001,.02],[.3,.02],[.38,.98],[.35,.98],[.27,.08],[.0001,.08]],glassM),Cy(.34,.28,.62,M('#ff9a1c',{roughness:.1}),0,.4,0),R(Cy(.022,.022,1.1,'#2340e6',.1,.8,0),0,0,-.25),at(R(G(Cy(.2,.2,.04,'#ff9a1c',0,0,0),Cy(.17,.17,.045,'#ffd27a',0,0,0)),PI/2,0,.3),-.32,.96,.05)),
+可乐:()=>G(La([[.0001,0],[.22,0],[.26,.06],[.27,.45],[.22,.62],[.25,.75],[.2,.92],[.09,1.12],[.08,1.25],[.0001,1.25]],M('#5a2010',{roughness:.2})),Cy(.275,.275,.24,'#e0281c',0,.38,0),label('可乐',.42,.2,'#ffffff','',0,.38,.278),Cy(.1,.1,.08,'#e0281c',0,1.28,0)),
+兔子:()=>{const e=(s)=>R(G(cap(.08,.34,'#fffaf0',0,.24,0),S(.05,'#ffb3c1',0,.22,.045,1,3.2,.4)),0,0,s*.22);const head=G(S(.26,'#fffaf0',0,0,0,1.05,.95,.95),at(e(1),-.1,.18,0),at(e(-1),.1,.18,0),eyes(0,.04,.22,.04,.11),S(.035,'#ff7d9b',0,-.04,.25),S(.07,'#ffffff',-.05,-.1,.22,1,.8,.6),S(.07,'#ffffff',.05,-.1,.22,1,.8,.6),B(.07,.06,.02,'#ffffff',0,-.15,.25,.01));const ears=head.children.slice(1,3);const g=G(S(.34,'#fffaf0',0,.34,-.05,1,.92,1.05),S(.24,'#fffaf0',0,.32,.18,1,.95,.9),S(.12,'#ffffff',0,.4,-.4),[-1,1].map(s=>G(S(.12,'#fffaf0',s*.18,.1,.25,1,.7,1.3),S(.13,'#fffaf0',s*.22,.12,-.12,.9,.8,1.6))),at(head,0,.78,.18),R(S(.2,'#ff9a1c',.3,.16,.32,.3,.3,1.1),.3,0,0),[0,1,2].map(i=>R(S(.07,'#3f9b3a',.3,.17+i*.02,.08-i*.02,.4,.2,1),0,(i-1)*.4,0)));g.userData.tick=t=>{ears.forEach((x,i)=>x.rotation.z=(i?-1:1)*(.22+.12*sn(t*3+i)));head.rotation.x=sn(t*6)*.04};return g},
+马:()=>{const mane=[0,1,2,3,4].map(i=>S(.09,'#5b3318',0,.25-i*.13,-.12,1,1,1.4));const head=G(R(cap(.13,.32,'#b8733a',0,0,0),.4,0,0),R(cap(.11,.26,'#b8733a',0,.04,.28),1.45,0,0),S(.11,'#e9c5a0',0,-.02,.45,1.1,.9,1),eyes(0,.1,.16,.035,.13),R(Co(.06,.14,'#b8733a',-.08,.28,-.04),0,0,.2),R(Co(.06,.14,'#b8733a',.08,.28,-.04),0,0,-.2),mane);return quad('#b8733a',{L:.48,lt:.07,bw:.28,bl:.5,hoof:'#3a2210',hy:.42,hz:.05,head:[at(R(cap(.13,.42,'#b8733a',0,0,0),-.6,0,0),0,-.15,-.1),at(head,0,.15,.12)],tail:Tu([[0,0,0],[0,-.15,-.15],[0,-.45,-.2]],.07,'#5b3318'),tw:3})},
+牛:()=>{const sp=[[.2,.1,.1],[-.15,-.05,-.2],[.05,.15,-.35],[-.22,.12,.25]].map(([x,y,z])=>S(.12,ink,x*1.2,.72+y,z,.5,.8,1));const head=G(S(.24,'#ffffff',0,0,0,1,.95,1),S(.2,'#ffb3c1',0,-.12,.2,1.15,.75,.6),S(.025,ink,-.07,-.1,.31),S(.025,ink,.07,-.1,.31),eyes(0,.08,.21,.04,.11),R(Co(.05,.2,'#fff0c8',-.2,.22,0),0,0,.6),R(Co(.05,.2,'#fff0c8',.2,.22,0),0,0,-.6),R(S(.1,'#ffffff',-.27,.07,0,1.2,.5,.6),0,0,.3),R(S(.1,'#ffffff',.27,.07,0,1.2,.5,.6),0,0,-.3));return quad('#ffffff',{L:.36,bw:.36,bl:.48,lt:.09,hoof:ink,hy:.12,hz:.2,head,extra:[sp,S(.1,'#ffb3c1',0,.42,-.05,1.3,.6,1)],tail:Tu([[0,0,0],[0,-.2,-.06],[0,-.4,-.04]],.025,'#ffffff')})},
+猪:()=>{const head=G(S(.3,'#ffa6b8',0,0,0),Cy(.12,.13,.12,'#ff8fa6',0,-.04,.3).rotateX(PI/2),S(.025,'#b8475a',-.05,-.04,.37),S(.025,'#b8475a',.05,-.04,.37),eyes(0,.08,.26,.04,.12),R(Co(.1,.16,'#ff8fa6',-.18,.28,.02),.3,0,.4),R(Co(.1,.16,'#ff8fa6',.18,.28,.02),.3,0,-.4));return quad('#ffa6b8',{L:.18,bw:.4,bl:.45,lt:.08,hoof:'#e07a90',hy:.08,hz:.18,head,tail:R(To(.07,.02,'#ff8fa6',0,0,0,PI*1.6),0,PI/2,0),tw:9})},
+鸭子:()=>{const w=[-1,1].map(s=>at(R(S(.2,'#ffffff',0,0,0,.35,.8,1.2),0,0,s*.2),s*.3,.42,-.02));const h=at(G(S(.24,'#ffffff',0,0,0),eyes(0,.05,.2,.035,.11),B(.22,.06,.24,'#ff8a1f',0,-.03,.26,.03)),0,.82,.2);const g=G(S(.36,'#ffffff',0,.38,0,1,.85,1.2),R(Co(.12,.25,'#ffffff',0,.5,-.45),-1,0,0),w,h,[-.12,.12].map(x=>G(Cy(.025,.025,.14,'#ff8a1f',x,.07,0),B(.14,.03,.18,'#ff8a1f',x,.015,.05,.01))));g.userData.tick=t=>{const a=ab(sn(t*7))*(sn(t*.9)>.3?1:0);w[0].rotation.z=-.2-a;w[1].rotation.z=.2+a;h.rotation.x=sn(t*2)*.12};return g},
+老虎:()=>{const O='#ff8a1f';const st=[-.3,-.1,.1,.28].map(z=>R(To(.3,.03,ink,0,.5,z,PI*.8),0,0,PI*.1));const head=G(S(.3,O,0,0,0,1.08,1,.95),S(.17,'#ffffff',0,-.1,.18,1.2,.75,.8),S(.04,ink,0,-.03,.31),eyes(0,.07,.26,.04,.12),[-1,1].map(s=>G(S(.09,O,s*.22,.25,0,1,1,.5),S(.05,'#ffffff',s*.22,.24,.03,1,1,.4))),[-1,1].flatMap(s=>[0,1].map(i=>R(B(.12,.025,.02,ink,s*.2,.08+i*.07,.24,.005),0,0,s*(.2+i*.2)))),B(.025,.12,.02,ink,0,.18,.28,.005));return quad(O,{L:.26,bw:.3,bl:.45,lt:.09,lg:O,belly:'#ffffff',hy:.18,hz:.15,head,extra:st,tail:Tu([[0,0,0],[0,.1,-.2],[0,.35,-.3],[0,.45,-.2]],.04,O),tw:2.5})},
+猴子:()=>{const B1='#9a5a2a',F='#f3c79a';const head=at(G(S(.27,B1,0,0,0),S(.2,F,0,-.04,.14,1.1,.9,.7),eyes(0,.04,.28,.04,.09),R(To(.06,.012,ink,0,-.1,.27,PI),0,0,PI),[-1,1].map(s=>G(S(.1,B1,s*.29,.03,0,.6,1,1),S(.06,F,s*.3,.03,.02,.5,1,1)))),0,1.02,.02);const arm=at(G(Cy(.06,.06,.42,B1,0,-.21,0),S(.07,F,0,-.43,0),at(R(MOD.香蕉(),0,0,-.3),0,-.55,.05,.35)),.26,.74,.08);const g=G(S(.28,B1,0,.5,0,1,1.1,.9),S(.18,F,0,.48,.13,1,1.1,.6),[-1,1].map(s=>G(S(.12,B1,s*.18,.18,.1,1,.8,1.4),S(.07,F,s*.18,.12,.28,1.2,.5,1))),R(Cy(.06,.06,.42,B1,-.26,.6,.08),0,0,-.5),arm,head,Tu([[0,.25,-.2],[0,.15,-.5],[0,.45,-.65],[0,.65,-.5],[0,.6,-.4]],.04,B1));g.userData.tick=t=>{arm.rotation.z=.6+.25*sn(t*2);arm.rotation.x=-.3;head.rotation.z=sn(t*1.8)*.15};return g},
+大象:()=>{const G1='#9aa7c2',G2='#7f8cab';const ears=[-1,1].map(s=>at(G(S(.32,G1,0,0,0,.25,1,.9),S(.24,'#ffb3c1',s*.03,0,.02,.2,.85,.75)),s*.33,.15,-.05));const tr=Tu([[0,0,0],[0,-.18,.1],[0,-.38,.12],[0,-.5,.22],[0,-.48,.32]],.07,G1);const head=G(S(.32,G1,0,0,0,1,1,.95),ears,at(tr,0,-.1,.25),eyes(0,.08,.27,.04,.14),R(Co(.04,.25,'#fffaf0',-.12,-.22,.22),-.8,0,0),R(Co(.04,.25,'#fffaf0',.12,-.22,.22),-.8,0,0));const q=quad(G1,{L:.32,bw:.42,bl:.48,lt:.14,lg:G2,hoof:'#fffaf0',hy:.25,hz:.05,head,tail:Tu([[0,0,0],[0,-.2,-.05],[0,-.35,0]],.025,G2),tw:4});const t0=q.userData.tick;q.userData.tick=t=>{t0(t);ears.forEach((e,i)=>e.rotation.y=(i?-1:1)*(.2+.25*sn(t*2.5)));tr.rotation.x=sn(t*1.5)*.25};return q},
+蝴蝶:()=>{const w=s=>{const g=G(S(.38,s?'#ff8a1f':'#ff8a1f',s*.36,.22,0,1,1,.08),S(.26,'#ffc400',s*.3,-.22,0,1,1,.09),S(.12,ink,s*.5,.36,.02,1,1,.1),S(.08,'#ffffff',s*.48,.38,.035,1,1,.1),S(.07,ink,s*.38,-.3,.03,1,1,.1));return g};const L=at(w(-1),0,0,0),Rw=at(w(1),0,0,0);const g0=G(cap(.06,.6,ink,0,0,0),S(.08,ink,0,.38,0),L,Rw,Tu([[-.02,.42,0],[-.1,.6,.05],[-.18,.68,0]],.012,ink,8),Tu([[.02,.42,0],[.1,.6,.05],[.18,.68,0]],.012,ink,8),S(.03,ink,-.18,.68,0),S(.03,ink,.18,.68,0));const wr=at(R(g0,.5,0,0),0,.75,0),g=G(wr,Cy(.01,.01,.01,'#ffffff',0,0,0));g.userData.tick=t=>{const a=.7*ab(sn(t*5));L.rotation.y=a;Rw.rotation.y=-a;wr.position.y=.75+.08*sn(t*2)};return g},
+本子:()=>{const g=G(B(.84,1.1,.06,'#35b04a',0,.55,0,.04),B(.78,1.04,.07,'#fffaf0',.02,.55,.005,.02),label('本子',.42,.2,'#35b04a','#ffffff',0,.75,.04),[0,1,2,3,4,5,6].map(i=>B(.6,.012,.01,'#a8c8ea',.04,.2+i*.07,.04,.004)));for(let i=0;i<8;i++)g.add(R(To(.05,.012,'#8d8782',-.4,.14+i*.115,0),0,PI/2,0));return R(g,-.35,.3,0)},
+字典:()=>G(B(.8,1.05,.3,'#2340e6',0,.53,0,.03),B(.74,1.0,.26,'#fffaf0',.04,.53,0,.01),B(.06,1.05,.31,'#1a2fa8',-.37,.53,0,.02),label('字典',.6,.3,'#ffc400','',.03,.7,.16),label('Aa',.4,.2,'#ffffff','',.03,.35,.16),B(.04,.35,.02,'#e0281c',.2,.02,.12,.005),R(G(B(.8,.24,1.05,'#e0281c',0,.12,0,.03),B(.74,.2,1.0,'#fffaf0',.03,.12,0,.01)),0,.3,0).translateZ(.75)),
+黑板:()=>G(B(1.6,1.05,.08,wood,0,1.15,0,.03),B(1.48,.93,.09,'#1f5c43',0,1.15,0,.02),label('你好',.8,.4,'#ffffff','',0,1.2,.05),B(1.5,.06,.16,wood2,0,.62,.06,.02),B(.14,.04,.04,'#ffffff',.4,.67,.08,.01),[-.6,.6].map(x=>Cy(.04,.05,1.25,wood2,x,.62,-.1)),[-.6,.6].map(x=>B(.08,.04,.5,wood2,x,.02,-.1,.01))),
+地图:()=>{const p=(i)=>{const g=G(B(.42,.02,1,i%2?'#bfe6ff':'#a7d8ff',0,0,0,.005),S(.16,'#5aa83a',(i%2?-1:1)*.05,.02,(i-1.5)*.2,1.2,.12,1.6),S(.1,'#ffc400',(i%2?.08:-.06),.025,.25-(i*.1),1.3,.12,1));return at(R(g,0,0,(i%2?-1:1)*.35),-.6+i*.39,.07,0)};return R(G([0,1,2,3].map(p),at(G(Cy(.015,.005,.25,'#c7ccd4',0,.12,0),S(.06,'#e0281c',0,.26,0)),.0,.1,-.1),Tu([[-.5,.18,.3],[-.2,.2,0],[.1,.22,-.1]],.012,'#e0281c',10)),.75,0,0)},
+沙发:()=>{const C='#2f7bff',C2='#1f5fd0';return G(B(1.7,.32,.86,C2,0,.26,0,.08),[-.42,.42].map(x=>B(.8,.18,.74,C,x,.5,.06,.08)),B(1.7,.6,.24,C,0,.78,-.33,.12),[-.4,.4].map(x=>B(.7,.42,.12,C2,x,.78,-.18,.1)),[-.85,.85].map(x=>B(.22,.5,.86,C,x,.45,0,.1)),[[-1,1],[1,1],[-1,-1],[1,-1]].map(([a,b])=>Cy(.04,.03,.1,wood2,a*.75,.05,b*.35)),B(.28,.28,.08,'#ffc400',.55,.72,-.1,.08))},
+窗户:()=>{const p=(x,y)=>B(.5,.6,.03,M('#5cb8ff',{glow:.2}),x,y,.055,.01);return G(B(1.3,1.5,.1,'#fffaf0',0,1.1,0,.02),p(-.29,1.43),p(.29,1.43),p(-.29,.78),p(.29,.78),B(.06,1.4,.14,'#fffaf0',0,1.1,.02,.01),B(1.25,.06,.14,'#fffaf0',0,1.1,.02,.01),B(1.45,.08,.24,'#fffaf0',0,.33,.06,.02),[-1,1].map(s=>G(B(.28,1.55,.06,'#e0281c',s*.78,1.1,.1,.02),R(To(.1,.025,'#ffc400',s*.78,.9,.12),0,PI/2,0))),B(1.7,.08,.08,wood2,0,1.9,.1,.02),[-.5,.5].map(x=>B(.1,.3,.3,wood2,x,.15,0,.02)),S(.14,'#35b04a',.4,.52,.1),Cy(.08,.06,.14,'#e0281c',.4,.42,.1))},
+钟:()=>{const h=at(B(.05,.3,.02,ink,0,.15,0,.01),0,0,0),m=at(B(.035,.42,.02,'#e0281c',0,.21,0,.01),0,0,0),c=at(G(h,m),0,.9,.11);const g=G(Cy(.62,.62,.14,'#ffc400',0,.9,0,40).rotateX(PI/2),Cy(.54,.54,.16,'#fffaf0',0,.9,0,40).rotateX(PI/2),[...Array(12)].map((_,i)=>B(.04,i%3?.06:.12,.02,ink,Math.sin(i*PI/6)*.45,.9+Math.cos(i*PI/6)*.45,.08,.005).rotateZ(-i*PI/6)),S(.04,ink,0,.9,.1),c,[-1,1].map(s=>G(S(.14,'#e0281c',s*.42,1.5,0),Cy(.02,.02,.16,ink,s*.33,1.42,0))),[-1,1].map(s=>R(Cy(.03,.03,.36,ink,s*.25,.18,0),0,0,s*.4)));g.userData.tick=t=>{m.rotation.z=-t*1.2;h.rotation.z=-t*.1};return g},
+冰箱:()=>{const W='#e8f1f7';const d=at(G(B(.92,1.18,.08,W,.46,0,0,.04),B(.05,.5,.08,'#8d8782',.82,.15,.07,.02)),-.46,.7,.46);const g=G(B(.98,1.95,.9,W,0,.98,0,.06),B(.85,1.15,.75,M('#fff6d0',{glow:.3}),0,.7,.06,.02),[.35,.75].map(y=>B(.85,.03,.7,'#ffffff',0,y,.06,.005)),S(.12,'#e0281c',-.2,.45,.2),S(.12,'#ffc400',.05,.45,.25),Cy(.08,.08,.28,'#35b04a',.25,.52,.2),B(.24,.16,.2,'#fffaf0',-.15,.88,.2,.03),B(.92,.62,.08,W,0,1.64,.46,.04),B(.05,.3,.08,'#8d8782',.36,1.5,.53,.02),d,S(.08,'#ff5b7f',-.2,1.75,.52,1,1,.4),S(.06,'#2340e6',.1,1.65,.52,1,1,.4));g.userData.hinge=d;return g},
+盘子:()=>{const p=(y)=>G(La([[.0001,0],[.32,0],[.36,.03],[.55,.07],[.6,.11],[.55,.1],[.36,.06],[.0001,.04]],dbl('#fffaf0')),R(To(.5,.018,'#2340e6',0,.09,0),PI/2));const g=G([0,1,2].map(i=>at(p(),0,i*.07,0)));g.add(at(R(p(),1.3,0,0),.1,.55,-.45),S(.16,'#e8302a',-.15,.27,.05,1,.6,1),S(.12,'#3f9b3a',.15,.26,-.05,1,.5,1));return g},
+钥匙:()=>{const k=(c)=>G(R(To(.2,.06,c,0,.75,0),0,0,0),R(Cy(.05,.05,.65,c,0,.27,0),0,0,0),B(.16,.07,.06,c,.07,.05,0,.01),B(.12,.07,.06,c,.05,.17,0,.01),S(.08,M(c),0,.75,0,1,1,.1));return G(at(k('#ffc400'),-.12,0,0),at(R(k('#c7ccd4'),0,0,-.4),.25,.1,-.05),R(To(.14,.025,'#8d8782',-.05,.98,0),0,.5,0))},
+照片:()=>{const pic=G(B(.92,.72,.02,'#9fd8ff',0,0,0,.01),S(.2,'#5aa83a',-.22,-.36,.015,1.4,1,.1),S(.26,'#3f9b3a',.2,-.38,.012,1.5,1,.1),S(.09,M('#ffc400',{glow:.5}),.25,.18,.02,1,1,.2),new Kid('我').g);const kd=pic.children[4];kd.scale.setScalar(.2);kd.position.set(-.12,-.32,.02);return G(R(G(B(1.12,.92,.08,wood,0,.0,0,.03),at(pic,0,0,.045)),-.12,0,0).translateY(.55),R(B(.08,.7,.06,wood2,0,.35,-.28,.02),.4,0,0))},
+信:()=>{const f=poly([[-.6,0],[.6,0],[0,-.42]]);return R(G(B(1.2,.78,.05,'#fffaf0',0,.39,0,.02),at(Ex(f,.02,'#f3ead8',0,0,0,.005),0,.78,.03),at(heart(.28,'#e0281c'),0,.42,.06),B(.22,.26,.02,'#ffc400',.43,.6,.035,.005),B(.16,.2,.021,'#e0281c',.43,.6,.04,.005),[0,1,2].map(i=>B(.4,.025,.01,'#8d8782',-.3,.22+i*.07,.035,.004))),-.25,.25,0)},
+气球:()=>{const b=(x,y,c,z)=>{const g=G(S(.3,c,0,0,0,1,1.15,1),Co(.06,.08,c,0,-.36,0).rotateX(PI),S(.06,'#ffffff',-.1,.14,.22,.8,1.2,.5),Tu([[0,-.4,0],[.04,-.7,0],[-.02,-1,0],[x*-.6,-y+.06,-z*.5]],.008,ink,16));return at(g,x,y,z)};const L=[b(-.28,1.35,'#e0281c',0),b(.25,1.5,'#2340e6',.05),b(0,1.15,'#ffc400',.22)];const g=G(L,S(.04,ink,0,.08,0),B(.3,.06,.3,'#fffaf0',0,.03,0,.02));g.userData.tick=t=>L.forEach((x,i)=>{x.rotation.z=.08*sn(t*1.4+i*2);x.position.y+=.002*sn(t*2+i)});return g},
+风筝:()=>{const s=(c,p)=>Ex(poly(p),.03,c,0,0,0,.008);const k=G(s('#e0281c',[[0,.75],[-.5,.2],[0,.2]]),s('#ffc400',[[0,.75],[.5,.2],[0,.2]]),s('#2340e6',[[-.5,.2],[0,-.55],[0,.2]]),s('#35b04a',[[.5,.2],[0,-.55],[0,.2]]),B(.03,1.3,.04,wood2,0,.1,.03,.01),B(1,.03,.04,wood2,0,.2,.03,.01),eyes(0,.42,.04,.035,.1));const tl=G(Tu([[0,-.55,0],[.1,-.8,0],[-.05,-1.05,0],[.12,-1.3,0]],.012,ink,14),[0,1,2].map(i=>at(G(R(Co(.06,.12,['#e0281c','#ffc400','#2340e6'][i],-.06,0,0,8),0,0,PI/2),R(Co(.06,.12,['#e0281c','#ffc400','#2340e6'][i],.06,0,0,8),0,0,-PI/2)),[.1,-.05,.12][i],-.8-i*.25,0)));const g=G(at(R(G(k,tl),.15,0,.15),0,1.35,0));g.userData.tick=t=>{k.parent.rotation.z=.15+.1*sn(t*1.5);tl.rotation.z=.15*sn(t*3)};return g},
+手表:()=>{const m=B(.03,.2,.01,'#e0281c',0,.1,0,.004),c=at(G(m,B(.035,.14,.01,ink,0,.07,0,.004).rotateZ(1.2)),0,.75,.1);const g=G(R(To(.36,.09,'#2f7bff',0,.6,-.05),0,0,0),Cy(.26,.26,.1,'#c7ccd4',0,.75,0,32).rotateX(PI/2),Cy(.22,.22,.11,'#fffaf0',0,.75,0,32).rotateX(PI/2),[0,1,2,3].map(i=>B(.03,.06,.01,ink,Math.sin(i*PI/2)*.16,.75+Math.cos(i*PI/2)*.16,.06,.004)),c,B(.06,.08,.06,'#c7ccd4',.28,.75,0,.01));g.userData.tick=t=>m.rotation.z=-t*1.5;return g},
+眼镜:()=>{const r=x=>G(R(To(.24,.035,ink,x,.5,0),0,0,0),Cy(.21,.21,.02,M('#bfe6ff',{transparent:true,opacity:.5,roughness:.1}),x,.5,0).rotateX(PI/2));return R(G(r(-.3),r(.3),Tu([[-.08,.55,0],[0,.6,0],[.08,.55,0]],.025,ink,8),[-1,1].map(s=>Tu([[s*.54,.55,0],[s*.56,.56,-.4],[s*.55,.45,-.6]],.025,ink,10)),[-1,1].map(s=>S(.04,'#ffffff',s*.38,.6,.02,1,1,.3))),0,.4,0)},
+裤子:()=>{const s=poly([[-.45,.55],[.45,.55],[.5,-.55],[.12,-.55],[0,.05],[-.12,-.55],[-.5,-.55]]);return G(Ex(s,.24,'#3b6fd0',0,.6,0,.05),B(.92,.12,.26,'#2a55aa',0,1.13,0,.02),B(.1,.08,.27,'#ffc400',0,1.13,0,.01),[-1,1].map(s=>R(To(.14,.015,'#ffc400',s*.25,.98,.12,PI/2),0,0,s>0?PI:-PI/2)),[-1,1].map(s=>B(.36,.06,.25,'#2a55aa',s*.31,.1,0,.02)))},
+裙子:()=>{const p=[[.0001,.1]];for(let i=0;i<=24;i++){const a=i/24;p.push([.56+.035*Math.cos(a*PI*24)*0,.1])}const pr=[];for(let i=0;i<=10;i++){const k=i/10;pr.push([.24+.32*k,1.0-.88*k])}return G(La([[.0001,.1],...pr.reverse(),[.0001,1.0]].reverse(),dbl('#ff5b7f')),R(To(.5,.03,'#ffffff',0,.25,0),PI/2),R(To(.42,.03,'#ffffff',0,.45,0),PI/2),Cy(.25,.25,.14,'#e0284f',0,1.04,0),S(.07,'#ffc400',0,1.04,.25))},
+袜子:()=>{const s=poly([[-.14,.9],[.14,.9],[.14,.2],[.4,.12],[.45,0],[.38,-.1],[-.1,-.1],[-.14,.05]]);const k=(c,x,ry)=>at(R(G(Ex(s,.18,c,0,0,0,.05),B(.32,.12,.2,'#ffffff',0,.86,0,.04),[.3,.5].map(y=>B(.29,.07,.19,'#ffffff',0,y,0,.02))),0,ry,0),x,.1,0);return G(k('#e0281c',-.25,.3),k('#e0281c',.25,-.2))},
+围巾:()=>{const C='#e0281c',W='#ffffff';const end=(x,ry)=>at(R(G(B(.28,.85,.08,C,0,-.42,0,.04),[.15,.45].map(y=>B(.29,.08,.09,W,0,-y-.1,0,.01)),[0,1,2,3].map(i=>Cy(.012,.012,.14,C,-.1+i*.067,-.9,0,6))),.1,ry,0),x,.85,.25);return G(R(To(.32,.1,C,0,1,0),PI/2-.35,0,0),R(To(.32,.1,W,0,1.03,0,.4),PI/2-.35,0,0),end(-.08,.2),end(.18,-.15))},
+公园:()=>{const tr=(x,z,s)=>at(MOD.树(),x,0,z,s),bn=G(B(.9,.06,.3,wood,0,.4,0,.02),B(.9,.25,.05,wood,0,.62,-.14,.02),[-.38,.38].map(x=>G(B(.05,.4,.05,ink,x,.2,.1),B(.05,.4,.05,ink,x,.2,-.1))));return G(Cy(1.15,1.15,.06,'#6cc04a',0,.03,0,40),B(.35,.02,2.2,'#e9d6a8',.2,.065,0,.01),tr(-.6,-.4,.9),tr(.65,-.55,.75),at(bn,-.45,.06,.35,.8),[[.6,.4],[.75,.2],[.55,.6]].map(([x,z],i)=>at(MOD.花(),x,.06,z,.3)),at(MOD.鸟(),.7,.06,-.05,.25))},
+饭店:()=>{const r=poly([[-.95,0],[.95,0],[.75,.32],[-.75,.32]]);const lan=x=>G(Cy(.01,.01,.15,ink,x,1.12,.56),S(.11,M('#ff3b2f',{glow:.4}),x,.98,.56,1,1.2,1),Cy(.06,.06,.03,'#ffc400',x,.86,.56));return G(B(1.5,1.1,.9,'#fff0d8',0,.55,0,.02),at(Ex(r,1.2,'#e0281c',0,0,0,.03),0,1.1,0),Co(.08,.2,'#ffc400',0,1.5,0),B(.7,.26,.05,'#e0281c',0,1.32,.55,.02),label('饭店',.6,.24,'#ffc400','',0,1.32,.58),B(.36,.6,.05,wood2,0,.3,.46,.02),[-.48,.48].map(x=>G(B(.34,.36,.04,M('#ffd977',{glow:.35}),x,.6,.46,.01),B(.38,.04,.06,wood2,x,.8,.47,.01))),lan(-.55),lan(.55),B(1.9,.04,1.4,'#cfc6b6',0,0,.15,.08))},
+超市:()=>{const cart=G(B(.36,.24,.26,M('#c7ccd4',{transparent:true,opacity:.6}),0,.3,0,.03),R(To(.12,.015,ink,0,.42,-.15,PI),0,0,0),[-1,1].flatMap(s=>[-1,1].map(q=>S(.035,ink,s*.13,.04,q*.1))),S(.08,'#e0281c',-.05,.44,0),S(.07,'#ffc400',.08,.44,.03),Cy(.04,.04,.18,'#35b04a',.02,.5,-.06));return G(B(2,1,.9,'#ffffff',0,.5,0,.02),B(2.05,.26,.95,'#35b04a',0,1.08,0,.02),label('超市',.7,.26,'#ffffff','',0,1.08,.48),B(1.4,.62,.04,M('#8fd2ff',{glow:.25}),-.2,.42,.45,.01),[-.6,-.2,.2].map(x=>B(.03,.62,.05,'#35b04a',x,.42,.46,.005)),B(.36,.66,.05,'#5aa0d0',.72,.33,.46,.01),at(cart,.5,0,.85,1.1),B(2.3,.04,1.6,'#cfc6b6',0,0,.25,.08),[-.75,-.45,-.15].map((x,i)=>S(.08,['#e0281c','#ffc400','#ff8a1f'][i],x,.3,.48)))},
+图书馆:()=>{const r=poly([[-1,0],[1,0],[0,.42]]);return G(B(1.9,.1,1.1,'#e9e2d2',0,.05,0,.02),B(1.75,.1,1,'#f3ece0',0,.15,0,.02),B(1.6,.9,.8,'#f6f0e2',0,.65,-.05,.02),[-.6,-.3,0,.3,.6].map(x=>Cy(.07,.08,.92,'#ffffff',x,.66,.42)),B(1.85,.12,.95,'#d8cdb8',0,1.17,0,.02),at(Ex(r,.9,'#d8cdb8',0,0,0,.02),0,1.22,0),label('图书馆',.8,.22,'#2340e6','',0,1.17,.48),B(.36,.55,.05,'#2340e6',0,.47,.38,.02),at(R(MOD.书(),0,0,0),0,1.34,.45,.25))},
+公共汽车:()=>{const ws=[[.5,.75],[-.5,.75],[.5,-.75],[-.5,-.75]].map(([x,z])=>wheel(.22,x,.22,z));const g=G(B(1.05,.95,2.5,'#35b04a',0,.72,0,.14),B(1.07,.3,2.52,'#ffc400',0,.45,0,.06),[-.75,-.35,.05,.45].flatMap(z=>[-1,1].map(s=>B(.04,.34,.32,M('#bfe6ff',{glow:.2}),s*.53,.92,z,.02))),B(.92,.38,.04,M('#bfe6ff',{glow:.2}),0,.95,1.25,.03),B(.04,.62,.34,'#2a8a3a',.53,.62,.95,.02),label('8',.3,.3,'#ffffff','#1b1512',0,1.27,1.28),[-.32,.32].map(x=>S(.08,M('#fff2a8',{glow:.5}),x,.42,1.26,1,1,.5)),ws);g.userData.wheels=ws;return g},
+出租车:()=>{const g=recolor(MOD.车(),'#e0281c','#ffc400');g.add(B(.42,.14,.24,'#1b1512',0,.72,-.2,.04),label('TAXI',.38,.12,'#ffc400','',0,.72,-.07),...[0,1,2,3,4,5].map(i=>B(.08,.06,.02,i%2?'#1b1512':'#ffffff',-.2+i*.08,.37,.94,.005)));return g},
+船:()=>{const h=poly([[-1,.3],[1.05,.3],[.75,-.15],[-.8,-.15]]);const sail=at(Ex(poly([[0,0],[0,1.1],[.75,0]]),.03,'#fffaf0',0,0,0,.01),.06,.55,0);const g0=G(at(R(Ex(h,.62,'#e0281c',0,0,0,.05),0,PI/2,0),0,.25,0),B(.56,.06,1.8,'#fffaf0',0,.56,0,.02),B(.6,.06,1.95,'#ffffff',0,.42,0,.02),Cy(.03,.03,1.5,wood2,0,1.25,0),R(sail,0,-PI/2,0),at(B(.3,.18,.02,'#ffc400',.15,0,0,.01),0,1.92,0),[-.45,0,.45].map(z=>R(To(.06,.02,'#ffffff',.31,.3,z),0,PI/2,0)));const w=Cy(1.3,1.3,.06,M('#39a5ff',{transparent:true,opacity:.7}),0,.05,0,40);const g=G(w,g0);g.userData.tick=t=>{g0.rotation.z=.05*sn(t*1.6);g0.position.y=.04*sn(t*2)};return g},
+星星:()=>{const big=at(G(Ex(star5(.6),.2,M('#ffc400',{glow:.5}),0,0,0,.06),eyes(0,.05,.11,.04,.12),R(To(.08,.018,ink,0,-.08,.11,PI),0,0,PI)),0,.75,0);const sm2=[[-.7,1.4,.2],[.75,1.25,.15],[.6,.2,.12]].map(([x,y,r])=>at(Ex(star5(r),.06,M('#fff2a8',{glow:.8}),0,0,0,.02),x,y,0));const g=G(big,sm2);g.userData.tick=t=>{big.rotation.z=.12*sn(t*1.5);sm2.forEach((m,i)=>m.scale.setScalar(.7+.35*ab(sn(t*2.5+i*2))))};return g},
+山:()=>{const m=(x,z,r,h,c)=>G(Co(r,h,c,x,h/2,z,7),Co(r*.38,h*.38,'#ffffff',x,h*.81+.005,z,7));return G(m(-.35,-.15,.75,1.5,'#4f8f5a'),m(.45,.05,.6,1.1,'#3f7d4a'),m(-.85,.25,.4,.7,'#5aa06a'),Cy(1.25,1.3,.06,'#6cc04a',0,.03,0,7),S(.08,'#3d8b2a',.9,.1,.6),S(.1,'#3d8b2a',.7,.1,.75))},
+云:()=>{const c=G(S(.38,'#ffffff',0,0,0),S(.3,'#ffffff',-.42,-.08,0),S(.3,'#ffffff',.42,-.06,0),S(.24,'#ffffff',-.2,.25,.05),S(.2,'#f0f4ff',.25,.22,0),B(1.1,.25,.5,'#ffffff',0,-.18,0,.12),eyes(0,.02,.34,.035,.12),S(.05,'#ffb3c1',-.2,-.06,.32),S(.05,'#ffb3c1',.2,-.06,.32));const g=G(at(c,0,1,0),Cy(.012,.012,.01,'#ffffff',0,0,0));g.userData.tick=t=>{c.position.y=1+.06*sn(t*1.4);c.position.x=.06*sn(t*.7)};return g}
+});
 // objeto normalizado: dimensión mayor = 1, base en y=0, centrado
-const VY={自行车:1.15,火车:.95,飞机:.45,车:.45,床:.35};
+const VY={自行车:1.15,火车:.95,飞机:.45,车:.45,床:.35,公共汽车:.5,出租车:.45,船:.6,沙发:.2,马:1.1,老虎:.8,牛:.8,猪:.7};
 function obj(id,plain){
   const g=MOD[id]();
   if(g.userData.norm)return g;
@@ -480,7 +641,7 @@ class Kid{
   }
 }
 const P0={x:0,y:0,z:0,rx:0,ry:0,rz:0,tx:0,ty:0,tz:0,hx:0,hy:0,hz:0,la:0,lo:.22,le:.2,ly:0,ra:0,ro:.22,re:.2,ay:0,lf:0,lu:.04,lk:0,rf:0,ru:.04,rk:0,m:0,s:.7,e:1,br:0};
-/* ---------- actor y 50 acciones ---------- */
+/* ---------- actor y 100 acciones ---------- */
 const sn=Math.sin,cs=Math.cos,ab=Math.abs,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
 const cyc=(t,d)=>(t%d)/d;
 const heart=(r,c)=>{const s=new T3.Shape();s.moveTo(0,-.45);s.bezierCurveTo(-.75,.05,-.45,.55,0,.22);s.bezierCurveTo(.45,.55,.75,.05,0,-.45);const m=Ex(s,.3,c,0,0,0,.07);m.scale.setScalar(r);return m};
@@ -521,14 +682,14 @@ const ride=(a,id,f,y,z,ry)=>{const o=a.add(raw(id,f),0,0,0,f);a.rig.rotation.y=r
 const sit=p=>{p.lf=p.rf=1.45;p.lk=p.rk=1.35};
 const bed=a=>{a.rig.rotation.y=.95;a.add(MOD.床(),0,0,0,1.42)};
 const board=(a,w,fill)=>{a.add(G(B(1.45,1.15,.07,w?'#1f5c43':'#ffffff',0,1.55,0,.04),B(1.55,.07,.14,wood2,0,.95,.02,.02),[-.5,.5].map(x=>R(Cy(.035,.035,1.3,wood2,x,.6,-.06),.06)),B(1.55,.06,.1,wood2,0,2.15,0,.02)),.72,0,-.35);a.hold(at(MOD.铅笔(),0,0,0),'R',.3,-.1)};
-const toggler=(a,o,open)=>{const id=a.oid;if(id==='车')return driving(a);
+const toggler=(a,o,open)=>{const id=a.oid;if(id==='车')return driving(a);if(id==='冰箱'){const d=a.add(obj('冰箱',1),.75,0,-.25,1.75,-.45),u=ud(d);const k=t=>{const c=cyc(t,2.6),q=sm((c-.2)*4)*(1-sm((c-.94)*18));return open?q:1-q};return(p,t)=>{const q=k(t);u.hinge.rotation.y=-1.6*q;p.x=-.45;p.ry=.8;const r=sn(cl((cyc(t,2.6)-.1)*3)*PI);p.la=1+.4*r;p.lo=.15;p.le=.5-.3*r;p.tx=.1*r;p.m=open&&q>.5?.6:0;p.br=q;p.s=1}}
   const k=t=>{const c=cyc(t,2.6),q=sm((c-.2)*4)*(1-sm((c-.94)*18));return open?q:1-q};
   let u,x=.85;
   if(id==='门'||!id){const d=a.add(MOD.门(),.75,0,-.3,1.5,-.2);u=ud(d);}
-  else{a.table(x,-.1,.75);const d=a.add(o(),x,.63,-.1,1.25);u=ud(d);(u.glow||[]).forEach(m=>{m.material=m.material.clone();m.userData.c=m.material.color.clone()})}
+  else{a.table(x,-.1,.75);const d=a.add(o(),x,.63,-.1,1.25);u=ud(d);u.glow=(u.glow||[]).flatMap(m=>{const L=[];m.traverse(x=>{if(x.isMesh)L.push(x)});return L});u.glow.forEach(m=>{m.material=m.material.clone();m.userData.c=m.material.color.clone()})}
   return(p,t)=>{const q=k(t);if(u.hinge)u.hinge.rotation.y=1.45*q;if(u.light)u.light.intensity=q*1.4;(u.glow||[]).forEach(m=>{m.material.color.copy(m.userData.c).multiplyScalar(.12+.88*q);m.material.emissiveIntensity=q*.8});
     p.x=-.55;p.ry=.75;const r=sn(cl((cyc(t,2.6)-.1)*3)*PI);p.la=1+.5*r;p.lo=.1;p.le=.5-.3*r;p.tx=.12*r;p.m=open&&q>.5?.5:0;p.br=q}};
-const driving=a=>{const r=ride(a,'车',1.42,0,0,.75);a.spin(r.o,9);a.road(5);return(p,t)=>{p.y=.06+sn(t*18)*.008;p.z=-.36;sit(p);p.lk=p.rk=.6;p.la=p.ra=1.05;p.lo=p.ro=.05;p.ly=p.ay=.15;p.le=p.re=.5;p.tz=sn(t*1.5)*.07;p.hz=sn(t*1.5)*.08;p.s=1;a.rig.position.x=sn(t*1.5)*.08}};
+const driving=(a,id='车')=>{const r=ride(a,id,1.42,0,0,.75);a.spin(r.o,9);a.road(5);return(p,t)=>{p.y=.06+sn(t*18)*.008;p.z=-.36;sit(p);p.lk=p.rk=.6;p.la=p.ra=1.05;p.lo=p.ro=.05;p.ly=p.ay=.15;p.le=p.re=.5;p.tz=sn(t*1.5)*.07;p.hz=sn(t*1.5)*.08;p.s=1;a.rig.position.x=sn(t*1.5)*.08}};
 const FOOD=['米饭','面条'];
 const A={
 跑:a=>{a.road(5);a.rig.rotation.y=.85;a.rain('#ffffff',0,.1,-.5,{n:5,w:.2,h:.35,v:1.6,up:1,r:.07});return(p,t)=>{const f=11,w=sn(t*f);p.la=1.15*w;p.ra=-1.15*w;p.le=p.re=1.55;p.lo=p.ro=.18;p.lf=.15-1*w;p.rf=.15+1*w;p.lk=.35+1.1*cl(-cs(t*f)+.2);p.rk=.35+1.1*cl(cs(t*f)+.2);p.y=ab(cs(t*f))*.13;p.tx=.22;p.hx=-.12;p.m=.55;p.s=1;p.ty=w*.16}},
@@ -537,7 +698,9 @@ const A={
 坐:(a,o)=>{const id=a.oid;
   if(id==='飞机'){const r=ride(a,id,1.3,0,0,.75);const cl1=[-1,1,0].map((s,i)=>a.add(G(S(.28,'#ffffff',0,0,0,1.4,.7,1),S(.2,'#ffffff',.3,-.04,0),S(.18,'#ffffff',-.32,-.05,0)),s*1.25,.3+i*.2,0));return(p,t)=>{a.rig.position.y=.75+sn(t*1.4)*.14;a.rig.rotation.z=sn(t*.9)*.09;cl1.forEach((c,i)=>c.position.z=2-((t*1.8+i*1.4)%4));sit(p);p.y=.08;p.z=.02;p.la=p.ra=.9;p.le=p.re=.7;p.ro=.2+1.3*sm(sn(t*1.2)*2);p.s=1}}
   if(id==='火车'){const r=ride(a,id,1.5,0,0,.8);a.spin(r.o,8);a.road(4);return(p,t)=>{p.y=.28+ab(sn(t*8))*.02;p.z=.05;sit(p);p.la=.5;p.lo=.3;p.ro=2.5+sn(t*7)*.3;p.s=1;p.m=.4}}
-  if(id==='车')return driving(a);
+  if(id==='车'||id==='出租车')return driving(a,id);
+  if(id==='船'){const r=ride(a,id,1.25,0,0,.8);return(p,t)=>{a.rig.position.y=.04*sn(t*1.6);a.rig.rotation.z=.05*sn(t*1.6);sit(p);p.y=.02;p.z=-.2;p.la=.5;p.lo=.3;p.ro=2.5+.3*sn(t*6);p.re=.4;p.s=1;p.m=.4;p.hy=.3*sn(t*.8)}}
+  if(id==='公共汽车'){a.rig.rotation.y=.6;a.add(G(B(1.6,.08,.6,'#2f7bff',0,.52,0,.04),B(1.6,.6,.1,'#2f7bff',0,.85,-.28,.05),[-.55,.55].map(x=>B(.08,.5,.5,ink,x,.25,0,.02)),B(2.6,.9,.06,'#35b04a',0,1.65,-.75,.02),B(2.3,.62,.07,M('#bfe6ff',{glow:.25}),0,1.65,-.74,.02),Cy(.035,.035,2.6,'#c7ccd4',.85,1.3,.05),B(.1,.22,.03,'#ffc400',.85,2.0,.05,.02)),0,0,-.1);const T=[0,1,2].map(i=>a.add(G(Co(.25,.6,'#2f7a4a',0,.3,0,7),Cy(.04,.04,.15,wood2,0,0,0)),0,1.5,-.8,.6));a.tk.push(t=>T.forEach((m,i)=>m.position.x=1.3-((t*1.4+i*.9)%2.6)));return(p,t)=>{a.rig.position.y=.015*ab(sn(t*7));sit(p);p.y=-.07;p.la=p.ra=.4;p.le=p.re=.6;p.hy=-.6+.15*sn(t);p.s=1;p.m=.2;p.tz=.04*sn(t*1.3)}}
   a.add(MOD.椅子(),0,0,-.12,1.12);return(p,t)=>{sit(p);p.y=-.07;p.lk=1.2+sn(t*3)*.3;p.rk=1.2-sn(t*3)*.3;p.la=p.ra=.55;p.le=p.re=.5;p.hz=sn(t*1.2)*.08}},
 站:a=>{a.add(MOD.椅子(),.95,0,-.35,1.1,-.4);return(p,t)=>{p.x=-.35;p.lo=p.ro=.62;p.le=p.re=1.3;p.ly=p.ay=1.5;p.la=p.ra=-.25;p.tx=-.05;p.hy=sn(t*.9)*.3;p.y=.01*sn(t*2)}},
 睡觉:a=>{bed(a);const q=a.add(G(B(1.36,.62,1.5,'#ffc400',0,0,0,.28),B(1.38,.64,.2,'#ffffff',0,0,-.68,.28)),0,.9,.68);a.fx('z','#ffffff',.1,1.7,-.9,{dx:.5,dy:1.1,s:.5,v:.3});return(p,t)=>{q.scale.y=1+sn(t*1.8)*.05;p.rx=-PI/2;p.y=.17;p.z=.3;p.e=0;p.m=.2+.15*sn(t*1.8);p.hz=.12;p.s=.5}},
@@ -553,9 +716,9 @@ const A={
 做:(a,o)=>{a.table(0,1,.95);a.k.h.add(G(Cy(.3,.28,.3,'#ffffff',0,1.1,-.05),S(.36,'#ffffff',0,1.32,-.05,1,.6,1)));const s=o()||obj('包子');a.add(s,0,.81,1,.85);a.rain('#ffffff',0,.95,1,{n:7,w:.6,h:.5,up:1,r:.04,v:.7});return(p,t)=>{const w=sn(t*6);const k=cyc(t,3.2);s.scale.setScalar(.85*(1+.12*sn(cl(k*5)*PI)));p.z=.05;p.la=1+.18*w;p.ra=1-.18*w;p.le=p.re=.4;p.ly=p.ay=.1;p.lo=p.ro=.25;p.tx=.12;p.hz=.1*sn(t*3);p.s=1}},
 打扫:a=>{const b=a.hold(G(Cy(.03,.03,1.9,wood2,0,0,0),Co(.28,.5,'#ffc400',0,-1.05,0),Cy(.1,.1,.1,'#d8301a',0,-.78,0)),'R',1,0);b.position.y=.1;a.rain('#ffffff',.2,.08,.8,{n:8,w:.7,h:.4,up:1,r:.07,v:.9});return(p,t)=>{const w=sn(t*4.5);p.ra=.95;p.re=.5;p.ay=.4;p.la=1.15;p.le=.75;p.ly=.6;p.ty=.4*w;p.tx=.18;p.hy=-.2*w;p.x=.12*w;b.rotation.z=.35*w;b.rotation.x=-.2;p.s=.9}},
 看:(a,o)=>{const id=a.oid;if(id==='书')return A.读(a,o,1);if(id==='手机')return A.玩(a,o);
-  if(id==='电视'){a.table(1,-.2,.8,-.5);a.add(o(),1,.66,-.2,1.35,-.75)}else if(id==='月亮')a.add(o(),1.1,2.2,-.5,1);else if(id)a.add(o(),1,id==='鸟'?1.05:0,.1,id==='鸟'?.7:1.15,-.6);
+  if(id==='电视'){a.table(1,-.2,.8,-.5);a.add(o(),1,.66,-.2,1.35,-.75)}else if(/月亮|星星|云/.test(id))a.add(o(),1.1,2.2,-.5,1);else if(/马|大象|牛/.test(id))a.add(o(),1.05,0,-.1,1.45,-.6);else if(id)a.add(o(),1,id==='鸟'?1.05:0,.1,id==='鸟'?.7:1.15,-.6);
   if(id==='鸟')a.add(Cy(.06,.08,1.05,wood2,1,.52,.1));
-  return(p,t)=>{p.x=-.6;p.ry=.95;p.la=1.75;p.le=1.5;p.lo=.5;p.ly=-.2;p.hx=id==='月亮'?-.45:0;p.tx=.08;p.hz=.06*sn(t*1.5);p.br=1;p.m=.3;p.s=1}},
+  return(p,t)=>{p.x=-.6;p.ry=.95;p.la=1.75;p.le=1.5;p.lo=.5;p.ly=-.2;p.hx=/月亮|星星|云/.test(id)?-.45:0;p.tx=.08;p.hz=.06*sn(t*1.5);p.br=1;p.m=.3;p.s=1}},
 听:(a,o)=>{a.k.h.add(R(To(.6,.045,ink,0,.48,0,PI)),[-1,1].map(s=>R(Cy(.17,.17,.14,'#d8301a',s*.6,.45,0),0,0,PI/2))[0],R(Cy(.17,.17,.14,'#d8301a',.6,.45,0),0,0,PI/2));const id=a.oid;if(id)a.add(o(),1,0,-.1,id==='吉他'?1.6:1,-.3);a.fx(['♪','♫'],'#ffffff',.35,1.9,.2,{n:4,dx:.8,s:.5});return(p,t)=>{const w=sn(t*5);p.x=-.45;p.hz=.16*w;p.y=.02*ab(w);p.e=sn(t*.8)>0?0:1;p.lo=p.ro=.6;p.ra=p.la=2.3;p.re=p.le=1.85;p.s=1;p.tz=.04*w}},
 说:a=>{a.say(a.oid==='中文'?['你好！','中文']:['你好！','谢谢']);return(p,t)=>{p.x=-.35;p.m=.2+.6*ab(sn(t*9)*sn(t*2.3));p.ra=.9+.2*sn(t*4);p.re=.9;p.ro=.5+.2*sn(t*3);p.hz=.08*sn(t*2.3);p.br=.5;p.s=1}},
 读:(a,o,mute)=>{const b=a.front(a.oid==='汉字'?o():obj('书'),.95,.18,.72);b.rotation.x=a.oid==='汉字'?PI:.1;if(a.oid==='汉字')b.rotation.set(0,0,0);if(!mute)a.fx(['书','你','好','人'],'#ffffff',.35,1.9,.5,{n:4,dx:.8,s:.48,v:.35});return(p,t)=>{p.la=p.ra=.85;p.le=p.re=.95;p.ly=p.ay=.1;p.lo=p.ro=.1;p.hx=.22;p.hy=.22*sn(t*1.6);p.m=mute?0:.2+.4*ab(sn(t*8));p.s=1}},
@@ -580,7 +743,7 @@ const A={
 买:(a,o)=>{a.table(.35,.95,.95);const x=o()||obj('衣服');a.add(x,.45,.81,.95,1,-.2);a.hold(obj('钱'),'R',.5,-.4);a.fx('¥','#ffffff',-.75,1.75,.5,{n:3,s:.4,dx:-.3});return(p,t)=>{const k=sm(sn(t*2)+.5);p.x=-.2;p.ra=.95+.45*k;p.re=.6;p.ro=.3;p.la=1.1;p.lo=.2;p.le=.2;p.s=1;p.m=.35*k;p.y=.04*ab(sn(t*4));x.rotation.y=-.2+.2*sn(t)}},
 卖:(a,o)=>{a.table(0,.95,1.15);[-.5,0,.5].forEach((x,i)=>{const m=o()||obj('苹果');a.add(m,x,.98,.95+(i%2)*.08,.5)});a.add(G([0,1,2,3,4,5,6,7].map(i=>R(B(.25,.05,.75,i%2?'#ffffff':'#e0281c',-.88+i*.25,3.02,.6,.01),.35)),[-.95,.95].map(x=>Cy(.035,.035,3,wood2,x,1.5,.3))));a.fx('¥','#ffffff',.65,1.7,.6,{n:3,s:.4,dx:.4});return(p,t)=>{p.ro=2.4+.35*sn(t*7);p.re=.35;p.m=.3+.5*ab(sn(t*6));p.la=.9;p.le=.4;p.s=1;p.hz=.08*sn(t*3)}},
 打电话:a=>{a.hold(MOD.手机(),'R',.42,-.5);a.say(['喂？','你好！']);return(p,t)=>{p.x=-.4;p.ra=2.45;p.ro=.5;p.re=1.65;p.hz=-.14;p.m=.15+.5*ab(sn(t*8)*sn(t*1.9));p.lo=.6;p.le=1.3;p.ly=1.5;p.la=-.2;p.hy=.2*sn(t);p.s=1}},
-玩:(a,o)=>{const id=a.oid||'球';if(id==='球'){const b=a.add(a.oid?o():obj('球'),0,0,0,.62);return(p,t)=>{const u=cyc(t,.95),h=4*u*(1-u);b.position.set(0,1.15+h*1.35,.72);b.rotation.x=t*5;const k=cl(1-h*2.2);p.la=p.ra=1.2+.35*k;p.le=p.re=.5;p.ly=p.ay=.25;p.lo=p.ro=.08;p.hx=-.32*h;p.y=.04*k;p.m=.5;p.s=1}}
+玩:(a,o)=>{const id=a.oid||'球';if(id==='风筝'){const k=a.add(obj('风筝'),.9,1.9,-.6,1);a.tk.push(ud(k).tick);a.add(Tu([[-.3,1.6,.45],[.2,2.2,0],[.8,2.6,-.55]],.006,'#ffffff',12));return(p,t)=>{k.position.y=1.9+.12*sn(t*1.3);p.x=-.45;p.ry=.4;p.ra=2.3+.1*sn(t*2);p.re=.3;p.ro=.2;p.hx=-.35;p.hy=.3;p.m=.5;p.s=1;p.lf=.2*ab(sn(t*3))}}if(id==='气球'){a.hold(o(),'R',1.1,-.03);return(p,t)=>{p.ra=1.25;p.re=.5;p.ro=.35;p.hx=-.3;p.hy=-.2;p.s=1;p.m=.5;p.y=.05*ab(sn(t*4));p.lo=.5+.3*sn(t*4)}}if(id==='球'){const b=a.add(a.oid?o():obj('球'),0,0,0,.62);return(p,t)=>{const u=cyc(t,.95),h=4*u*(1-u);b.position.set(0,1.15+h*1.35,.72);b.rotation.x=t*5;const k=cl(1-h*2.2);p.la=p.ra=1.2+.35*k;p.le=p.re=.5;p.ly=p.ay=.25;p.lo=p.ro=.08;p.hx=-.32*h;p.y=.04*k;p.m=.5;p.s=1}}
   a.front(a.n>1?o():obj(id),id==='电脑'?.75:.52,.3,.66).rotation.y=id==='电脑'?PI:0;a.fx(['★','!'],'#ffffff',.45,1.8,.4,{n:3,s:.38});return(p,t)=>{p.la=.85+.07*sn(t*18);p.ra=.85+.07*sn(t*16);p.le=p.re=1;p.ly=p.ay=.3;p.lo=p.ro=.08;p.hx=.25;p.tz=.1*sn(t*2.4);p.m=.35;p.br=.6;p.s=1}},
 唱歌:a=>{a.hold(G(Cy(.05,.035,.36,ink,0,-.05,0),S(.1,'#c7ccd4',0,.17,0)),'R',1,0);a.fx(['♪','♫'],'#ffffff',.45,1.8,.3,{n:5,dx:.9,s:.55,v:.4});return(p,t)=>{const w=sn(t*3.4);p.ra=1.25;p.re=1.65;p.ay=.5;p.ro=.12;p.lo=1.5+.5*w;p.la=.3;p.le=.3;p.m=.35+.55*ab(sn(t*3.4));p.e=w>.3?0:1;p.hx=-.15;p.tz=.1*w;p.hz=.1*w;p.lk=p.rk=.1;p.s=1;p.br=.6}},
 跳舞:a=>{a.fx(['♪','♫'],'#ffffff',-.9,1.4,-.3,{n:4,dx:.1,dy:1.4,s:.5});return(p,t)=>{const w=sn(t*6),h=sn(t*3);p.lo=1.5+1.1*w;p.ro=1.5-1.1*w;p.le=.5;p.re=.5;p.tz=.18*h;p.rz=-.08*h;p.hz=-.2*h;p.x=.22*h;p.lf=.5*cl(w);p.lk=1*cl(w);p.rf=.5*cl(-w);p.rk=1*cl(-w);p.lu=p.ru=.16;p.ry=.5*sn(t*1.5);p.m=.6;p.s=1;p.y=.05*ab(w)}},
@@ -596,6 +759,84 @@ const A={
 const thinkP=(p,t)=>{p.ra=.75;p.re=2.05;p.ay=.55;p.ro=.05;p.la=.65;p.le=1.5;p.ly=1.25;p.lo=.05;p.hz=.14;p.hx=-.16;p.hy=.3;p.br=.7;p.s=.5;p.tz=.03*sn(t*1.4)};
 const noP=(p,t)=>{p.la=p.ra=.8;p.le=p.re=1.55;p.ly=p.ay=1.15;p.lo=p.ro=.05;p.hy=.42*sn(t*7)*(sn(t*1.1)>-.4?1:.1);p.s=-.5;p.br=-.8;p.hx=.06};
 A._想=()=>(p,t)=>thinkP(p,t);A._不=()=>(p,t)=>noP(p,t);
+/* ---------- 50 acciones nuevas ---------- */
+const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const slope=(a)=>{a.add(obj('山'),.7,0,-1.5,2.4,.3);return a.add(G(Ex(poly([[-1.6,0],[1.6,0],[1.6,1.1]]),1.2,'#5aa06a',0,0,0,.03),S(.12,'#8d8782',-.6,.25,.45,1,.7,1),S(.09,'#8d8782',.9,.8,.5,1,.7,1),S(.1,'#3d8b2a',1.3,1.1,.3)),0,0,0)};
+const climb=(a,o,down)=>{if(!down&&a.oid==='树'){a.add(MOD.树(),0,0,-.42,2.3);return(p,t)=>{const w=sn(t*4);p.z=-.02;p.y=.3+.1*sn(t*2);p.ry=PI;p.la=2.75+.3*w;p.ra=2.75-.3*w;p.le=p.re=.6;p.lo=p.ro=.35;p.lf=.9+.5*w;p.rf=.9-.5*w;p.lk=1.2+.4*w;p.rk=1.2-.4*w;p.lu=p.ru=.3;p.hx=-.3;p.s=1}}
+  slope(a);a.hold(G(Cy(.03,.03,1.4,wood2,0,-.3,0)),'R',1,0);return(p,t)=>{walk(p,t,down?5:4,.5);p.y+=.56;p.ry=down?-PI/2+.45:PI/2-.45;p.tx=down?-.2:.42;p.hx=down?.1:-.38;p.ra=1.1+.3*sn(t*4);p.re=.3;p.m=down?.5:.35;p.br=down?.6:-.4;p.s=down?1:.4}};
+const wear=(a,o,rev)=>{const id=a.oid||'帽子',x=o()||obj(id);
+  if(id==='手表'){a.hold(x,'L',.3,-.3);return(p,t)=>{const k=sm(cyc(t,2.6)*2);p.la=1.45;p.le=1.35;p.ly=.9;p.ra=1.2+.2*(1-k);p.re=1.2;p.ay=.4;p.hx=.3;p.hy=.25;p.s=k>.9?1:.4;p.m=k>.9?.5:0}}
+  const T={眼镜:[[0,.17,.42],.98,'h'],帽子:[[0,.9,.02],1.2,'h'],围巾:[[0,.52,.02],1.05,'t']}[id]||[[0,.9,0],1,'h'],g=new T3.Group();(T[2]==='h'?a.k.h:a.k.t).add(g);g.add(x);x.scale.setScalar(T[1]);
+  return(p,t)=>{let k=sm((cyc(t,3)-.12)*2.2);if(rev)k=1-k;g.position.set(...lerp([.0,T[0][1]+.75,T[0][2]+.7],T[0],k));g.rotation.x=-.5*(1-k);const up=sm(sn(cl(cyc(t,3)*1.6)*PI)*2);p.la=p.ra=.4+2.1*up;p.le=p.re=.6+1*up;p.lo=p.ro=.25+.15*up;p.ly=p.ay=.3*up;p.s=1;p.m=k>.9&&!rev?.4:0;p.e=up>.5?.4:1;p.br=up}};
+const swap=(a,o,rev)=>{const q=new Kid(a.who==='他'?'她':'他');a.add(q.g,.85,0,0,.95);const x=o()||obj(rev?'书':'礼物'),c={...P0};a.rig.add(x);
+  return(p,t)=>{const u=cyc(t,3.2),k=sm((u-.2)*3),b=sm((u-.55)*4);const me=rev?[1.2*k+.2,.35+.4*b]:[1.25*(1-b)+.1*b,.5-.4*k],ot=rev?[1.25*(1-b)+.1*b,.5-.4*k]:[1.2*k+.2,.35+.4*b];
+    p.x=-.85;p.ry=PI/2-.45;p.la=p.ra=me[0];p.le=p.re=me[1];p.ly=p.ay=.2;p.lo=p.ro=.06;p.s=1;p.m=rev&&b>.5?.7:0;p.br=rev?b:0;at(x,rev?.22-.5*k:-.28+.5*k,.98,.22,.56);
+    Object.assign(c,P0,{ry:-PI/2+.45,la:ot[0],ra:ot[0],ly:.2,ay:.2,lo:.06,ro:.06,le:ot[1],re:ot[1],m:!rev&&b>.5?.7:0,br:rev?0:b,s:1,e:p.e});q.pose(c)}};
+const seen3=(a,o,id,n)=>[...Array(n)].map(()=>o()||obj(id));
+const FEED={兔子:()=>G(R(Co(.1,.5,'#ff8a1f',0,0,0,10),PI,0,0),[0,1,2].map(i=>R(Co(.04,.25,'#3f9b3a',(i-1)*.04,.34,0,6),0,0,(i-1)*.3))),马:()=>G([0,1,2,3,4].map(i=>R(Co(.04,.5,'#7cc04a',(i-2)*.04,0,0,5),0,0,(i-2)*.2))),猴子:()=>raw('香蕉',.45),大象:()=>raw('香蕉',.45),熊猫:()=>G(Cy(.045,.045,.7,'#5da432',0,0,0),Cy(.052,.052,.03,'#3f7d1f',0,.1,0)),猫:()=>raw('鱼',.45),鸭子:()=>raw('面包',.4),鸟:()=>raw('面包',.3),鱼:()=>raw('面包',.3)};FEED.牛=FEED.马;FEED.狗=()=>raw('包子',.4);
+const BIGA={马:1.9,大象:1.9,牛:1.7,熊猫:1.2,老虎:1.5};
+const ani=(a,id)=>{const x=obj(id,1);if(x.userData.tick)a.tk.push(x.userData.tick);return x};
+Object.assign(A,{
+爬:(a,o)=>climb(a,o),
+躺:a=>{a.rig.rotation.y=.95;a.add(G(B(1.05,.04,2.6,'#ff5b7f',0,.02,0,.02),[-.8,-.3,.2,.7].map(z=>B(1.06,.045,.18,'#ffffff',0,.025,z,.01)),B(.75,.16,.38,'#fffaf0',0,.1,-1.05,.08)),0,0,-.1);const c=a.add(obj('云'),-1.3,1.6,-.9,1.1,.9);a.tk.push(ud(c).tick);return(p,t)=>{p.rx=-PI/2;p.y=-.4;p.z=.42;p.la=p.ra=2.95;p.le=p.re=2;p.lo=p.ro=.35;p.rf=.55;p.rk=1.3+.12*sn(t*3);p.s=1;p.e=sn(t*.7)>.6?0:1;p.hx=-.15}},
+休息:a=>{a.add(MOD.沙发(),0,0,-.28,1);a.fx('呼','#ffffff',.5,2.1,.1,{n:2,s:.45,v:.3});return(p,t)=>{sit(p);p.y=-.1;p.tx=-.28;p.lo=p.ro=1.25;p.le=p.re=.3;p.la=p.ra=-.35;p.hx=-.18;p.e=0;p.s=1;p.m=.15+.1*sn(t*1.5);p.lk=p.rk=1.1;p.rf=1.2}},
+散步:a=>{a.road(1.1);a.rig.rotation.y=.7;const d=a.add(raw('狗',.5),.75,0,.4,.5);a.tk.push(ud(d).tick);a.add(MOD.花(),-.75,0,-.9,.45);return(p,t)=>{walk(p,t,4,.42);p.hy=.35*sn(t*.6);p.s=1;p.m=.15;d.position.y=.03*ab(sn(t*8))}},
+运动:a=>{a.k.h.add(R(To(.555,.05,'#e0281c',0,.66,0),PI/2+.12,0,0));a.rain('#7fd3ff',.42,2.25,.3,{n:3,w:.12,h:.45,r:.05,v:1.1});return(p,t)=>{const u=sm(ab(sn(t*4.2)));p.lo=p.ro=.25+2.5*u;p.le=p.re=.15;p.lu=p.ru=.04+.32*u;p.y=.12*ab(sn(t*8.4));p.lk=p.rk=.2*(1-ab(sn(t*8.4)));p.m=.45;p.s=1;p.br=.4}},
+转圈:a=>{a.fx(['★','✦'],'#ffffff',.45,1.6,.3,{n:4,s:.42});return(p,t)=>{p.ry=t*4.5;p.lo=p.ro=1.35;p.le=p.re=.15;p.tz=.08*sn(t*4.5);p.m=.6;p.s=1;p.lf=.25*ab(sn(t*9));p.lk=.5*ab(sn(t*9));p.y=.04*ab(sn(t*9));p.hz=.1}},
+刷牙:a=>{a.hold(R(G(B(.06,.55,.05,'#35b04a',0,0,0,.02),B(.07,.13,.07,'#ffffff',0,.3,.04,.02)),0,0,PI/2),'R',1,.05);a.rain('#ffffff',-.1,2.0,.55,{n:6,w:.16,h:.4,up:1,r:.045,v:1.1});return(p,t)=>{const w=sn(t*14);p.ra=1.2;p.re=2.05;p.ay=.95+.12*w;p.ro=.08;p.la=.2;p.lo=.3;p.m=.35;p.s=.6;p.hz=.04*w;p.br=.3}},
+洗澡:a=>{a.add(G(Cy(.035,.035,3,'#c7ccd4',-.8,1.5,-.35),Tu([[-.8,3,-.35],[-.6,3.12,-.3],[-.32,3.02,-.12]],.035,'#c7ccd4'),R(Cy(.17,.08,.12,'#c7ccd4',-.25,2.95,-.08),.3,0,-.5)),0,0,0);a.add(Cy(1,1,.04,M('#7fd3ff',{transparent:true,opacity:.6}),0,.02,0,40)).castShadow=false;a.rain('#7fd3ff',-.05,2.85,.05,{n:16,w:.5,h:2.8,v:1.3,r:.045});a.k.h.add(G([0,1,2,3,4].map(i=>S(.12+.03*(i%2),'#ffffff',Math.cos(i*1.3)*.3,1.02+(i%2)*.07,Math.sin(i*1.3)*.25-.05))));a.rain('#ffffff',.35,1.6,.4,{n:4,w:.4,h:.8,up:1,r:.07,v:.45});return(p,t)=>{const w=sn(t*9);p.la=p.ra=2.6;p.lo=p.ro=.55;p.le=p.re=2.1+.25*w;p.ly=p.ay=.3;p.e=0;p.m=.5;p.s=1;p.hz=.06*w}},
+做饭:a=>{a.k.h.add(G(Cy(.3,.28,.3,'#ffffff',0,1.1,-.05),S(.36,'#ffffff',0,1.32,-.05,1,.6,1)));a.table(0,1.05,.95);a.add(G(Cy(.17,.17,.03,ink,-.36,0,0),Cy(.17,.17,.03,ink,.36,0,0),S(.12,M('#ff5a1f',{glow:.7}),.36,.02,0,1,.12,1)),0,.81,1.05);const pot=a.add(G(Cy(.22,.2,.28,'#c7ccd4',0,.14,0),To(.07,.02,ink,.25,.22,0),To(.07,.02,ink,-.25,.22,0)),-.36,.82,1.05);const st=at(steam(),0,.3,0);pot.add(st);a.tk.push(st.userData.tick);
+  const pan=a.add(G(Cy(.27,.23,.06,ink,0,0,0),B(.06,.04,.42,ink,0,.02,-.38,.01)),.36,.9,1.02);const egg=a.add(G(S(.17,'#ffffff',0,0,0,1,.22,1),S(.07,'#ffc400',0,.03,0,1,.6,1)),.36,.95,1.02);
+  return(p,t)=>{const u=cyc(t,1.4),h=4*u*(1-u),j=u<.12?sm(u/.12):1-sm((u-.12)/.2);egg.position.y=.95+h*.65;egg.rotation.x=u*PI*2;pan.position.y=.9+.06*j;p.z=.08;p.ra=1.05+.15*j;p.re=.35;p.ro=.12;p.la=.95;p.le=.5+.15*sn(t*6);p.ly=.4;p.s=1;p.m=h>.6?.5:.2;p.br=h;p.hx=.12-.3*h}},
+切:(a,o)=>{a.table(0,1,.95);a.add(B(.85,.05,.55,wood,0,.82,1,.03));const x=o()||obj('西瓜');a.add(x,.12,.84,1,.5);a.hold(G(B(.06,.13,.05,ink,0,0,0,.01),B(.03,.13,.36,'#dfe3e9',0,.02,.22,.01)),'R',1,0);a.rain('#ffffff',.1,1.0,.95,{n:4,w:.3,h:.3,up:1,r:.03,v:1.3});return(p,t)=>{const w=ab(sn(t*8));x.scale.set(.5*(1+.04*w),.5*(1-.06*w),.5);p.ra=.85+.38*w;p.re=.8;p.ay=.25;p.ro=.12;p.la=.85;p.le=.75;p.ly=.5;p.tx=.2;p.hx=.28;p.s=.6;p.br=-.2}},
+戴:(a,o)=>wear(a,o),
+脱:(a,o)=>{const id=a.oid||'鞋';if(id==='衣服'){const f=A.穿(a,o);return(p,t)=>f(p,5.6+2.8-(t%2.8))}if(id==='帽子'||id==='围巾')return wear(a,o,1);
+  const x=o()||obj('鞋');a.add(MOD.椅子(),0,0,-.12,1.12);a.rig.add(x);return(p,t)=>{const u=cyc(t,2.4),k=sm((u-.35)*3);sit(p);p.y=-.07;p.rf=1.75-.4*k;p.rk=.75;p.tx=.45-.3*k;p.ra=1.35-.6*k;p.re=.15;p.ro=.1+.8*k;p.la=1.1;p.le=.2;p.ly=.3;p.hx=.1;p.s=k>.8?1:.2;p.m=k>.8?.5:.1;at(x,-.28-.9*k,.42+.6*k-.8*k*k,.95-.2*k,.45);x.rotation.z=k*3}},
+擦:(a,o)=>{const id=a.oid||'窗户',cl0=G(B(.24,.05,.2,'#ffc400',0,0,0,.03));
+  if(id==='眼镜'){a.hold(o(),'L',.42,-.2);a.hold(cl0,'R',1,0);a.fx('✦','#ffffff',.25,1.5,.6,{n:3,s:.32});return(p,t)=>{const w=sn(t*8);p.la=1.25;p.le=1.15;p.ly=.6;p.ra=1.2+.1*w;p.re=1.1;p.ay=-.45+.18*w;p.hx=.28;p.s=1}}
+  const low=id==='车'||id==='桌子';a.add(o(),.55,0,-.35,low?(id==='车'?1.8:1.35):1.9,low?-.4:-.9);a.hold(cl0,'R',1,0);a.fx('✦','#ffffff',.45,low?1:1.75,-.15,{n:4,s:.36,dx:.3});
+  return(p,t)=>{const q=t*7;p.x=-.42;p.z=.15;p.ry=1.05;p.ra=(low?1.2:2.05)+.3*sn(q);p.ro=.2+.28*cs(q);p.re=.25;p.la=.3;p.lo=.25;p.tx=low?.35:0;p.s=1;p.m=.3}},
+用:(a,o)=>{const id=a.oid||'筷子';if(id==='筷子'){a.oid='面条';return A.吃(a,()=>obj('面条'))}if(id==='电脑'||id==='手机')return A.玩(a,o);if(id==='铅笔')return A.写(a,o);
+  if(id==='钥匙'){a.oid='门';const f=toggler(a,o,true);a.hold(obj('钥匙'),'L',.28,-.3);return f}
+  const b=a.front(o(),.85,.2,.72);b.rotation.x=-.9;return(p,t)=>{p.la=p.ra=.85;p.le=p.re=.95;p.ly=p.ay=.1;p.hx=.25;p.hy=.15*sn(t*1.3);p.ra=.9+.25*ab(sn(t*1.6));p.s=1;p.m=.2+.3*ab(sn(t*7))}},
+喂:(a,o)=>{const id=a.oid||'兔子',x=ani(a,id);a.add(x,.85,0,.15,BIGA[id]||1,-PI/2+.35);a.hold((FEED[id]||FEED.狗)(),'R',1,-.05);a.fx('♥','#ff5b7f',.85,1.3,.3,{n:2,s:.3,dx:.2});return(p,t)=>{const w=sn(t*2.4);p.x=-.48;p.ry=.62;crouch(p,BIGA[id]?0:.3);p.ra=(BIGA[id]?1.55:1.2)+.12*w;p.re=.2;p.ro=.12;p.la=.3;p.lo=.3;p.s=1;p.m=.3}},
+教:a=>{board(a,1);a.add(label('中文',.9,.45,'#ffffff','',0,0,0),.72,1.6,-.27);return(p,t)=>{p.x=-.5;p.ry=.35;p.la=1.75+.12*sn(t*3);p.lo=.75;p.le=.1;p.hy=-.25;p.ra=.4;p.re=.6;p.m=.15+.55*ab(sn(t*8)*sn(t*2.1));p.s=1;p.br=.5}},
+考试:a=>{a.table(0,1,1.05);a.add(G(B(.62,.02,.44,'#ffffff',0,0,0,.005),R(label('考试',.42,.18,'#e0281c','',0,.015,-.1),-PI/2),[0,1,2].map(i=>B(.42,.012,.02,'#a39a8c',.02,.012,.04+i*.07,.003))),0,.86,1.1);a.add(raw('钟',.4),.6,.84,.85,.4);a.hold(MOD.铅笔(),'R',.28,-.1);a.rain('#7fd3ff',.4,2.2,.45,{n:2,w:.04,h:.35,r:.05,v:.9});return(p,t)=>{p.tx=.25;p.ra=.95+.06*sn(t*14);p.re=.5;p.ay=.55+.15*sn(t*5);p.la=.9;p.le=.6;p.ly=.6;p.hx=.22;p.br=-.8;p.s=-.35;p.m=.12;p.hz=.05*sn(t*2)}},
+数:(a,o)=>{const id=a.oid||'星星',sky=/星星|气球/.test(id);const L=[0,1,2].map(i=>a.add(obj(id),sky?.1+i*.55:.25+i*.5,sky?1.95+(i%2)*.3:0,sky?-.3:.35-(i%2)*.25,sky?.5:.55));a.say(['一','二','三'],-1.05,2.65);return(p,t)=>{const i=Math.floor(t/1.3)%3;L.forEach((m,j)=>m.scale.setScalar((sky?.5:.55)*(j===i?1.15+.06*sn(t*8):1)));p.x=-.55;p.ry=.25;p.la=(sky?2.1:1)+.18*i;p.lo=.35+.22*i;p.le=.05;p.hx=sky?-.3:.15;p.hy=.25*i-.1;p.m=.2+.5*ab(sn(t*6));p.s=1;p.ra=.2;p.ro=.3}},
+懂:(a,o)=>{const b=G(S(.2,M('#fff2a8',{glow:1}),0,0,0,1,1.1,1),Cy(.09,.1,.14,'#c7ccd4',0,-.25,0),[0,1,2,3,4].map(i=>R(B(.035,.14,.02,M('#ffc400',{glow:.8}),Math.cos(i*PI/4+PI/4)*.36,Math.sin(i*PI/4+PI/4)*.36,0,.01),0,0,i*PI/4-PI/4)));a.add(b,.15,2.4,.1);if(a.oid)a.front(o(),.55,.25,.72);return(p,t)=>{b.scale.setScalar(.9+.15*ab(sn(t*5)));p.hx=.16*sn(t*4.5);p.s=1;p.m=.5;p.br=1;p.ra=1.9;p.re=1.5;p.ro=.55;p.ay=.4;p.la=.8;p.le=.75;p.ly=.1;p.lo=.3}},
+上课:a=>{a.add(MOD.椅子(),0,0,-.12,1.12);a.table(0,.85,.85);a.add(R(raw('书',.5),.2,0,0),0,.75,.85);a.add(obj('黑板'),1.15,0,-.85,1.75,-.5);return(p,t)=>{sit(p);p.y=-.07+.02*ab(sn(t*6));p.ra=2.5;p.re=.2+.15*sn(t*6);p.ro=.75+.12*sn(t*6);p.la=.85;p.le=.6;p.ly=.6;p.m=.5;p.s=1;p.br=1;p.hz=-.1}},
+出去:a=>{const d=a.add(MOD.门(),.1,0,-.35,1.62,0);a.rig.rotation.y=.45;const h=ud(d).hinge;const s=a.add(MOD.太阳(),-1.25,2.35,-1,.55);a.tk.push(ud(s).tick);return(p,t)=>{const k=cyc(t,3.6);h.rotation.y=1.9*sm(k*5)*(1-sm((k-.86)*8));walk(p,t,7,.6);p.x=.1;p.z=-1.05+2.2*sm((k-.08)*1.3);if(k>.82){p.lf=p.rf=p.lk=p.rk=0;p.y=0;p.ro=2.5+.3*sn(t*9);p.re=.4;p.ra=0}p.s=1;p.m=.5}},
+上:(a,o)=>{const id=a.oid||'公共汽车';if(id==='山')return climb(a,o);a.add(obj(id,1),1.05,0,-.55,id==='公共汽车'?2.6:2.2,-PI/2+.15);return(p,t)=>{const k=cyc(t,3.4),m=sm(k*1.35);walk(p,t,7,m<1?.6:0);p.x=-1.25+1.15*m;p.z=.1-.1*m;p.ry=PI/2;p.y+=.24*sm((k-.68)*6);p.hy=-.5*(1-sm((k-.5)*3));p.s=1;p.m=.3}},
+下:(a,o)=>{const id=a.oid||'出租车';if(id==='山')return climb(a,o,1);a.add(obj(id,1),1.05,0,-.55,id==='公共汽车'?2.6:2.2,-PI/2+.15);return(p,t)=>{const k=cyc(t,3.4),m=sm((k-.1)*1.35);walk(p,t,7,m>0&&m<1?.6:0);p.x=-.1-1.15*m;p.z=.0+.1*m;p.ry=-PI/2+.4*m;p.y+=.24*(1-sm(k*6));p.hy=.6*m;p.s=1;p.m=.3}},
+带:(a,o)=>{const id=a.oid||'伞';a.road(1.8);a.rig.rotation.y=.7;if(id==='背包')a.k.t.add(at(MOD.背包(),0,-.02,-.46,.62));else if(id==='狗'){const d=a.add(raw('狗',.5),.75,0,.4,.5);a.tk.push(ud(d).tick)}else if(id==='伞')a.hold(o(),'R',1.75,-.06);else a.hold(o(),'R',.5,-.4);return(p,t)=>{walk(p,t,6,.55);if(id==='伞'){p.ra=1.5;p.re=.95;p.ro=.25}else if(id!=='背包'&&id!=='狗'){p.ra=.65;p.re=.9;p.ro=.2;p.ay=.3}p.s=1;p.m=.3}},
+搬:(a,o)=>{const x=a.front(o()||obj('沙发'),.95,.22,.62);a.road(.9);a.rig.rotation.y=.7;a.rain('#7fd3ff',.4,2.2,.3,{n:2,w:.08,h:.4,r:.05,v:.9});return(p,t)=>{walk(p,t,3.5,.3);p.la=p.ra=1.3;p.le=p.re=.45;p.lo=p.ro=.32;p.tx=-.12;p.br=-.7;p.s=-.3;p.m=.35;p.y-=.03;x.rotation.z=.04*sn(t*3.5)}},
+接:(a,o)=>{const id=a.oid||'球';if(id==='妈妈'){const q=new Kid('妈');a.add(q.g,0,0,0,1.12);const c={...P0};return(p,t)=>{const k=sm(cyc(t,3.8)*1.4);q.g.position.set(1.9-1.05*k,0,-.25);Object.assign(c,P0);walk(c,t,6,.55*(1-k));c.ry=-PI/2*(1-k)-.35*k;c.e=p.e;c.s=1;c.m=k>.9?.5:0;if(k>.9){c.lo=1.2;c.le=.4}q.pose(c);p.x=-.6;p.ry=.4;p.ro=2.4+.3*sn(t*9);p.re=.5;p.m=.5;p.s=1;p.br=1}}
+  const b=a.add(o()||obj('球'),0,0,0,.42);return(p,t)=>{const u=cyc(t,1.9),f=cl(u/.55),h=4*f*(1-f);b.visible=u<.95;if(u<.55)b.position.set(1.9-1.9*f,1.25+h*1.1,-.4+.9*f);else b.position.set(0,1.18,.52);b.rotation.x=u<.55?t*6:0;const c=sm((u-.5)*8);p.la=p.ra=1.5-.4*c;p.lo=p.ro=.28-.1*c;p.le=p.re=.3+.7*c;p.ly=p.ay=.3*c;p.m=u<.5?.6:0;p.s=1;p.br=u<.5?1:0;p.hy=u<.5?.5*(1-f):0}},
+扔:(a,o)=>{a.rig.rotation.y=1.15;const id=a.oid||'球',hd=a.hold(obj(id),'R',.36,-.4),fl=a.add(o()||obj(id),0,0,0,.36);return(p,t)=>{const u=cyc(t,1.8),w=sm(u/.42),th=sm((u-.42)/.12),f=cl((u-.5)/.5);hd.visible=u<.5;fl.visible=u>=.5;fl.position.set(-.3,1.9+1.5*f-1.3*f*f,.5+2.4*f);fl.scale.setScalar(.36*(1-.3*f));fl.rotation.x=t*8;p.ra=-1.1*w*(1-th)+2.4*th;p.re=.9*(1-th)+.2*th;p.ro=.3;p.ty=-.45*w*(1-th)+.3*th;p.tx=.22*th;p.la=.7*w*(1-th);p.lo=.4;p.lf=.45*th;p.lk=.3*th;p.m=th>.5?.6:0;p.s=1;p.br=th}},
+敲:(a,o)=>{const id=a.oid||'门';a.add(id==='窗户'?obj('窗户'):MOD.门(),.65,0,-.15,id==='窗户'?2:1.5,-1.2);a.fx(['咚','咚'],'#ffffff',.25,1.75,.1,{n:2,s:.45,dx:.25,dy:.4,v:.9});return(p,t)=>{const w=ab(sn(t*11));p.x=-.35;p.ry=1.25;p.ra=1.5;p.re=.75+.55*w;p.ro=.12;p.tx=.08+.04*w;p.la=.2;p.lo=.3;p.s=.6;p.m=.2;p.hy=-.3}},
+挂:(a,o)=>{a.add(G(B(2.1,2.3,.1,'#f3e3c0',0,1.15,0,.02),B(2.1,.14,.16,wood2,0,.07,.03,.02),S(.035,ink,.25,2.05,.06)),.1,0,-.85);const x=o()||obj('照片');a.rig.add(x);return(p,t)=>{const u=cyc(t,3.4),k=sm((u-.15)*2.6),b=sm((u-.62)*5);at(x,...lerp([-.05,1.2,.25],[.25,1.32,-.68],k),.78);x.rotation.z=k>.98?.1*sn(t*7)*(1-b):0;p.x=-.35;p.ry=PI*.85*(1-b)+.3*b;p.la=p.ra=(1.2+1.3*k)*(1-b);p.le=p.re=.5*(1-b);p.lo=p.ro=.2;p.y=.05*k*(1-b);p.s=1;p.m=b>.5?.5:0;p.hx=-.3*k*(1-b)}},
+抱:(a,o)=>{const id=a.oid||'兔子';if(id==='妈妈'){const q=new Kid('妈');a.add(q.g,.42,0,.05,1.12);const c={...P0};a.fx('♥','#ff5b7f',0,2.5,.3,{n:3,s:.4});return(p,t)=>{const w=sn(t*2);p.x=-.32;p.ry=1.3;p.la=p.ra=1.45;p.lo=p.ro=-.3;p.le=p.re=1.2;p.e=0;p.s=1;p.ty=.1*w;Object.assign(c,P0,{ry:-1.3,la:1.35,ra:1.35,lo:-.25,ro:-.25,le:1.1,re:1.1,e:0,s:1,ty:-.1*w,hx:.15});q.pose(c)}}
+  const x=a.front(o()||obj(id),id==='大象'||id==='熊猫'?.85:.72,.1,.55);a.fx('♥','#ff5b7f',0,2.3,.3,{n:3,s:.4});return(p,t)=>{const w=sn(t*2);p.la=p.ra=1.05;p.lo=p.ro=-.12;p.le=p.re=1.45;p.ly=p.ay=.35;p.ty=.15*w;p.hz=.1*w;p.e=sn(t*.9)>.2?0:1;p.s=1;p.br=.6}},
+摸:(a,o)=>{const id=a.oid||'狗',big=BIGA[id]||1;a.add(ani(a,id),.82,0,.05,big,-PI/2+.35);a.fx('♥','#ff5b7f',.85,big>1.2?1.6:1.1,.2,{n:2,s:.3,dx:.2});return(p,t)=>{const w=sn(t*3);p.x=-.45;p.ry=.85;crouch(p,big>1.2?0:.35);p.ra=(big>1.2?1.75:1.25)+.12*w;p.ro=.1;p.re=.25+.15*w;p.ay=.25;p.la=.25;p.lo=.3;p.s=1;p.m=.3;p.br=.6}},
+修:(a,o)=>{const id=a.oid||'自行车',S2={自行车:1.45,车:1.7,冰箱:1.6,椅子:1.1,电视:.95,门:1.5}[id],small=!S2;if(small)a.table(.7,.1,.8);a.add(o()||obj(id),.7,small?.62:0,.1,small?.6:S2,-.5);a.hold(G(Cy(.035,.035,.42,'#8d8782',0,0,0),R(To(.075,.03,'#8d8782',0,.24,0,PI*1.5),0,0,PI*.25)),'R',1,0);a.fx('✦','#ffffff',.65,small?1.3:.95,.4,{n:3,s:.32});return(p,t)=>{const w=ab(sn(t*7));p.x=-.42;p.ry=.85;crouch(p,small?0:.5);p.ra=(small?1.05:.95)+.28*w;p.re=.45;p.ro=.12;p.la=.9;p.le=.45;p.s=.5;p.m=.15;p.br=-.3;p.hx=.2}},
+种:(a,o)=>{const id=a.oid||'树';a.add(S(.45,'#8a5a2b',0,0,0,1,.3,1),.72,0,.35);const pl=a.add(o()||obj(id),.72,.08,.35,1);const fs=id==='树'?1.25:.75;a.hold(G(Cy(.03,.03,.85,wood2,0,0,0),B(.22,.26,.03,'#8d8782',0,-.52,0,.03)),'R',1,.1);return(p,t)=>{const u=cyc(t,3.8),g=sm((u-.35)*2.2);pl.scale.setScalar(.02+fs*g);crouch(p,.5*(1-g));p.x=-.35;p.ry=.6;p.ra=.95+.45*ab(sn(t*6))*(1-g);p.re=.3;p.la=.6;p.le=.3;p.s=1;p.m=g>.9?.6:0;p.br=g;p.hx=.25*(1-g)}},
+浇:(a,o)=>{const id=a.oid||'花',pl=a.add(o()||obj(id),.8,0,.3,id==='树'?1.4:.9);const can=a.hold(G(Cy(.2,.22,.32,'#35b04a',0,0,0),Tu([[.15,-.06,0],[.36,.06,0],[.46,.18,0]],.035,'#35b04a'),R(To(.13,.03,'#2a8a3a',-.05,.18,0,PI),0,0,0)),'R',1,-.05);can.rotation.z=-.5;can.rotation.y=-PI/2;a.rain('#7fd3ff',.6,1.0,.4,{n:8,w:.1,h:.75,r:.04,v:1.1});a.fx('✦','#ffffff',.8,1.25,.3,{n:2,s:.3});return(p,t)=>{p.x=-.42;p.ry=.55;p.ra=1.2;p.re=.15;p.ro=.12;p.tx=.12;p.la=.3;p.lo=.3;p.s=1;p.m=.3;pl.rotation.z=.05*sn(t*3)}},
+借:(a,o)=>swap(a,o,1),还:(a,o)=>swap(a,o),
+寄:(a,o)=>{a.add(G(B(.62,1.1,.5,'#1f7a35',0,.75,0,.06),B(.68,.12,.56,'#14602a',0,1.33,0,.04),B(.36,.05,.08,ink,0,1.05,.25,.01),label('邮',.36,.36,'#ffc400','',0,.72,.26),Cy(.08,.1,.22,'#14602a',0,.1,0)),.75,0,-.2,1.25,-.4);const x=o()||obj('信');a.rig.add(x);return(p,t)=>{const u=cyc(t,2.8),k=sm((u-.25)*3),z=sm((u-.62)*7);x.visible=u<.78;at(x,...lerp([-.05,1.18,.6],[.63,1.33,.12],k),.36*(1-z)+.001);x.rotation.set(0,-.4*k,0);p.x=-.4;p.ry=.6;p.ra=1.05+.45*k;p.re=.6-.4*k;p.ro=.1;p.la=.3;p.lo=.3;p.s=1;p.m=z>.5?.5:0}},
+拍照:a=>{a.hold(G(B(.42,.28,.18,ink,0,0,0,.05),R(Cy(.1,.1,.12,'#4a4643',0,0,.12),PI/2),R(Cy(.07,.07,.13,M('#5cc3ff',{glow:.4}),0,0,.13),PI/2),B(.1,.06,.06,'#c7ccd4',-.12,.17,0,.01)),'R',1,.15);const fl=S(.3,M('#ffffff',{glow:1}),0,0,0);fl.castShadow=false;a.rig.add(fl);const f=a.add(obj('花'),1.25,0,.9,.6);a.tk.push(ud(f).tick);a.fx(['咔','嚓'],'#ffffff',.55,2.15,.3,{n:2,s:.4,v:.7});return(p,t)=>{const u=cyc(t,1.6);fl.visible=u<.1;at(fl,-.05,1.65,1.05);p.ra=1.5;p.re=1.9;p.ay=.4;p.ro=.05;p.la=1.4;p.le=1.85;p.ly=.9;p.hz=-.08;p.e=u<.25?0:1;p.s=1;p.ry=.35}},
+吹:(a,o)=>{const g=new T3.Group(),bl=G(S(.3,'#ff5b7f',0,.38,0,1,1.15,1),R(Co(.05,.08,'#ff5b7f',0,.02,0),PI,0,0),S(.06,'#ffffff',-.1,.52,.22,.8,1.2,.5));g.add(bl);g.rotation.x=PI/2;g.position.set(0,.97,.5);a.k.t.add(g);return(p,t)=>{const u=cyc(t,3),k=sm(u*1.25);bl.scale.setScalar(.15+.95*k);p.la=p.ra=1.45;p.le=p.re=1.55;p.ly=p.ay=.55;p.lo=p.ro=.1;p.m=.12;p.s=0;p.e=k>.85?0:1;p.br=k}},
+弹:(a,o)=>{const g=a.front(o()||obj('吉他'),1.05,.02,.42);g.rotation.z=1.0;a.fx(['♪','♫'],'#ffffff',.5,1.8,.3,{n:4,dx:.8,s:.5});return(p,t)=>{p.la=.95;p.lo=.6;p.le=.55;p.ly=.35;p.ra=.6+.12*sn(t*10);p.re=1.25;p.ro=.12;p.ay=.5;p.hz=.12*sn(t*2);p.hx=.12;p.e=sn(t*.8)>0?0:1;p.s=1;p.m=.3}},
+钓鱼:a=>{a.rig.rotation.y=.95;const w=a.add(Cy(1.35,1.35,.04,M('#39a5ff',{transparent:true,opacity:.75}),0,.02,1.85,40));w.castShadow=false;a.add(B(.7,.45,.6,wood,0,.22,-.1,.04));a.add(G(Tu([[-.32,.95,.45],[-.27,1.7,1.35],[-.2,2.05,2.25]],.025,'#5b3318'),Tu([[-.2,2.05,2.25],[-.2,1.05,2.3],[-.2,.06,2.35]],.006,'#ffffff',6),S(.05,'#e0281c',-.2,.07,2.35)));const f=a.add(obj('鱼'),0,0,0,.55);a.rain('#ffffff',.2,.05,2.1,{n:5,w:.35,h:.35,up:1,r:.05,v:.8});return(p,t)=>{const u=cyc(t,3.2),h=u>.5&&u<.9?sn((u-.5)/.4*PI):0;f.visible=h>0;at(f,.25,.04+h*.95,1.7+.6*(u-.5));f.rotation.z=(u-.7)*-3;sit(p);p.y=-.2;p.z=-.05;p.ra=p.la=1.0;p.le=p.re=.65;p.ly=p.ay=.55;p.m=h>.4?.6:0;p.br=h;p.s=1;p.hx=-.1*h}},
+滑冰:a=>{a.add(Cy(1.9,1.9,.04,M('#d7f0ff',{roughness:.1}),0,.02,0,48)).castShadow=false;[a.k.Kk,a.k.Qk].forEach(k=>k.add(B(.05,.06,.42,'#c7ccd4',0,-.48,.06,.01)));return(p,t)=>{const w=sn(t*2.2);a.rig.position.x=.5*w;p.ry=.9*cs(t*2.2);p.tx=.3;p.lo=p.ro=1.2;p.le=p.re=.1;p.lf=-.55*cl(w);p.rf=-.55*cl(-w);p.lk=.2+.3*cl(-w);p.rk=.2+.3*cl(w);p.tz=.12*w;p.s=1;p.m=.4}},
+滑雪:a=>{a.rig.rotation.y=.55;a.add(Cy(2.2,2.2,.04,'#ffffff',0,.02,0,48)).castShadow=false;[a.k.Kk,a.k.Qk].forEach(k=>k.add(B(.12,.04,1.5,'#e0281c',0,-.48,.25,.02)));['L','R'].forEach(s=>a.hold(G(Cy(.018,.018,1.1,'#c7ccd4',0,-.5,0),Cy(.07,.07,.02,ink,0,-.95,0)),s,1,0));const T=[0,1,2].map(i=>a.add(G(Co(.32,.8,'#2f7a4a',0,.6,0,7),Co(.22,.5,'#3f8f5a',0,1,0,7),Cy(.06,.06,.25,wood2,0,.12,0)),0,0,0));a.rain('#ffffff',0,2.6,.3,{n:8,w:1,h:2.6,v:.6,r:.04});a.tk.push(t=>T.forEach((m,i)=>m.position.set(i%2?1.2:-1.2,0,2.2-((t*2.4+i*1.6)%4.8))));return(p,t)=>{crouch(p,.42);p.tx=.32;p.la=p.ra=.7;p.le=p.re=.6;p.lo=p.ro=.25;p.rz=.1*sn(t*2);p.ty=.15*sn(t*2);a.rig.position.x=.22*sn(t*2);p.s=1;p.m=.6}},
+划船:a=>{a.rig.rotation.y=1.05;a.add(Cy(1.9,1.9,.04,M('#39a5ff',{transparent:true,opacity:.75}),0,.02,0,48)).castShadow=false;const bt=a.add(G(B(.95,.3,2.0,wood,0,.2,0,.12),B(.8,.1,1.8,wood2,0,.32,0,.08),B(.85,.06,.32,wood2,0,.38,-.12,.02)),0,0,0);const oars=[-1,1].map(s=>{const h=new T3.Group(),g=G(Cy(.025,.025,1.5,wood2,0,-.3,0),B(.14,.32,.03,wood2,0,-1.0,0,.02));h.add(R(g,0,0,s*1.05));h.position.set(s*.42,.78,.25);a.rig.add(h);return h});a.rain('#ffffff',0,.05,-1.1,{n:6,w:.4,h:.3,up:1,r:.06,v:1});return(p,t)=>{const q=t*3.2;oars.forEach((o,i)=>{o.rotation.x=.6*sn(q);o.rotation.y=(i?-1:1)*.25*cs(q)});sit(p);p.y=-.24+.02*sn(t*2);p.z=-.12;p.la=p.ra=1.1+.4*sn(q);p.le=p.re=.5-.3*sn(q);p.lo=p.ro=.32;p.tx=-.18*sn(q);p.s=1;p.m=.3;bt.position.y=.03*sn(t*2)}},
+跳绳:a=>{const rp=new T3.Group(),pts=[];for(let i=0;i<=24;i++){const k=i/24;pts.push([-.62+1.24*k,-1.12*Math.sin(PI*k),0])}rp.add(Tu(pts,.022,'#e0281c',48),S(.05,'#ffc400',-.62,0,0),S(.05,'#ffc400',.62,0,0));rp.position.set(0,1.02,.18);a.rig.add(rp);return(p,t)=>{const q=t*6.5,c=cs(q);rp.rotation.x=q;p.y=.24*cl(c);p.lk=p.rk=.12+.45*cl(-c);p.lf=p.rf=.1*cl(c);p.lo=p.ro=.5;p.la=p.ra=.25;p.le=p.re=.9;p.s=1;p.m=.4;p.br=.3}},
+聊天:a=>{const q=new Kid(a.who==='他'?'她':'他');a.add(q.g,.85,0,0,.95);const c={...P0};a.say(['你好！','你呢？'],.05,2.75);return(p,t)=>{const i=Math.floor(t/1.3)%2,tk=.2+.6*ab(sn(t*9));p.x=-.85;p.ry=PI/2-.45;p.m=i?0:tk;p.ro=i?.22:.5+.25*sn(t*3);p.re=i?.2:1;p.s=1;p.hz=.06*sn(t*2);Object.assign(c,P0,{ry:-PI/2+.45,m:i?tk:0,lo:i?.5+.25*sn(t*3):.22,le:i?1:.2,s:1,e:p.e,hz:-.06*sn(t*2)});q.pose(c)}},
+做梦:a=>{bed(a);a.add(G(B(1.36,.62,1.5,'#ffc400',0,0,0,.28),B(1.38,.64,.2,'#ffffff',0,0,-.68,.28)),0,.9,.68);const b=a.bubble(obj('冰淇淋'),.75);b.position.set(-.2,2.5,-1.1);a.fx('z','#ffffff',.1,1.7,-.9,{n:2,dx:.4,dy:.7,s:.4,v:.3});return(p,t)=>{b.position.y=2.45+sn(t*1.6)*.05;p.rx=-PI/2;p.y=.17;p.z=.3;p.e=0;p.m=0;p.s=1;p.hz=.12}},
+生气:a=>{[-1,1].forEach(s=>a.rain('#d9d2e6',s*.28,2.25,0,{n:3,w:.12,h:.6,up:1,r:.11,v:1.4}));return(p,t)=>{const w=sn(t*8);noP(p,t);p.hy=.15*sn(t*3);p.br=-1;p.s=-1;p.m=.15+.25*ab(w);p.rf=.3*cl(w);p.rk=.35*cl(w);p.y=.012*ab(w);p.hx=.12;p.tz=.03*w}},
+害怕:(a,o)=>{const id=a.oid;if(id)a.add(ani(a,id),.95,0,0,BIGA[id]||1.1,-PI/2+.3);a.fx('!','#ffffff',-.85,2.2,.2,{n:2,s:.45,dx:-.2});return(p,t)=>{const w=sn(t*30);p.x=-.55+.02*w;p.ry=.5;p.la=p.ra=1.55;p.le=p.re=2.2;p.ly=p.ay=.6;p.lo=p.ro=.05;p.br=1;p.s=-.8;p.m=.55;p.tx=-.15;p.hx=.08;p.lk=p.rk=.25;p.lf=p.rf=.1;p.lu=p.ru=-.03}},
+帮助:(a,o)=>{const q=new Kid(a.oid==='妈妈'?'妈':a.who==='他'?'她':'他');a.add(q.g,.6,0,0,a.oid==='妈妈'?1.12:.95);const bx=a.add(G(B(.9,.55,.55,'#d9a55b',0,0,0,.04),B(.91,.07,.56,'#b9783f',0,.08,0,.01)),.02,1.05,.42);a.road(.9);const c={...P0};return(p,t)=>{walk(p,t,4,.3);p.x=-.6;p.ry=.55;p.la=p.ra=1.3;p.le=p.re=.5;p.lo=p.ro=.1;p.s=1;p.m=.3;Object.assign(c,P0);walk(c,t+.4,4,.3);Object.assign(c,{ry:-.55,la:1.3,ra:1.3,le:.5,re:.5,lo:.1,ro:.1,s:1,e:p.e});q.pose(c);bx.position.y=1.05+.02*sn(t*8)}}
+});
 // escena completa para una frase
 function scene(c){
   const root=new T3.Group(),acts=[],who={我们:['我','她'],他们:['他','她']}[c.s]||[c.s];
@@ -696,7 +937,7 @@ if(R3){
   el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.m+=ab(dx);yaw=Math.max(-.6,Math.min(.6,yaw+dx*.006));if(!play)paint()});
   el.addEventListener('pointerup',()=>{if(drag&&drag.m<6)tap();drag=null});el.addEventListener('pointercancel',()=>drag=null);
 }
-const TALL=new Set(['想','等','进','说','打电话','卖','坐','要','飞','起床','拿']);
+const TALL=new Set(['想','等','进','说','打电话','卖','坐','要','飞','起床','拿','爬','洗澡','运动','数','懂','上课','出去','接','扔','挂','教','拍照','吹','跳绳','聊天','做梦','生气','害怕','滑雪','钓鱼','寄','做饭']);
 function fit(){const c=now&&now.c,k=!now||now.noun?.96:c.v==='游泳'||c.v==='坐'?.86:c.m==='想'||c.m==='要'||c.m==='不'||c.s.length>1||TALL.has(c.v)?.84:.91,z=zb/k,H=z*.175,y=.38*H;cam.position.set(0,y+z*.16,z*.987);cam.lookAt(0,y,0);cam.near=z-9;cam.far=z+9;cam.updateProjectionMatrix()}
 function paint(){if(R3&&now){piv.rotation.y=yaw;now.update(T0,.016);draw(sc3,cam,...dims())}}
 const dims=()=>[R3.domElement.width,R3.domElement.height];let acc=0;
@@ -723,7 +964,7 @@ function thumb(){const q=TQ.shift();if(!q||!R3)return;const[key,mk]=q,z=192;
   TS.remove(s.root);s.root.traverse(o=>{if(o.geometry)o.geometry.dispose()});
   const c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d'),im=x.createImageData(z,z);for(let y=0;y<z;y++)im.data.set(b.subarray((z-1-y)*z*4,(z-y)*z*4),y*z*4);x.putImageData(im,0,0);TC[key]=c;put(key)}
 const put=k=>{const e=$(`[data-th="${k}"]`);if(e&&TC[k]){TC[k].setAttribute('aria-hidden','true');e.replaceWith(TC[k])}};
-const TT={跳:.75,起床:1.5,踢:.8,进:.9,去:1.2,回:1.4,来:2.6,给:1.2,开:1.4,关:.5,画:2.4,写:2.2,玩:.5,哭:.6,放:1.4};
+const TT={戴:1.6,脱:1.5,挂:1.6,扔:.9,接:.95,种:2.9,寄:1.3,出去:2.4,上:2.7,下:.9,吹:2.4,借:1.5,还:1.4,钓鱼:2.3,数:.4,运动:.35,做饭:.7,跳:.75,起床:1.5,踢:.8,进:.9,去:1.2,回:1.4,来:2.6,给:1.2,开:1.4,关:.5,画:2.4,写:2.2,玩:.5,哭:.6,放:1.4};
 V.forEach(v=>TQ.push(['v'+v.hz,()=>{const s=scene({...exV(v),s:['我','她','他'][V.indexOf(v)%3],m:'',ask:false,q:1});s.t0=TT[v.hz]||.4;return s}]));
 N.forEach(n=>TQ.push(['n'+n.hz,()=>nounScene(n)]));
 
@@ -751,7 +992,7 @@ function list(){
   $('#side').innerHTML=`<p class="sc" id="kn"></p><div class="lst">${g.map(x=>`<div><h3>${x}</h3><div class="gr">${L.map((w,i)=>w.g!==x?'':`<button class="ti${know.has(w.hz)?' ok':''}" data-i="${i}"><em data-th="${mode+w.hz}"></em><b>${w.hz}</b><span>${w.py}</span><span>${w.es.split(/[;,(]/)[0]}</span></button>`).join('')}</div></div>`).join('')}</div>`;
   kn();Object.keys(TC).forEach(put);
 }
-const kn=()=>{const e=$('#kn');if(e)e.textContent=`Te sabes ${know.size} de 100`};
+const kn=()=>{const e=$('#kn');if(e)e.textContent=`Te sabes ${know.size} de ${V.length+N.length}`};
 /* frases */
 const chips=(k,o,dis)=>Object.entries(o).map(([z,l])=>`<button data-k="${k}" data-v="${z}" aria-pressed="${String(C[k])===z}" ${dis&&dis(z)?'disabled':''}>${l}</button>`).join('');
 function builder(){
@@ -779,7 +1020,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 function newQuiz(){const all=[...V,...N],f=all.filter(w=>fail.includes(w.hz)),rest=all.filter(w=>!fail.includes(w.hz));Q={L:shuf([...shuf(f).slice(0,4),...shuf(rest)].slice(0,10)),i:0,ok:0};ask()}
 function ask(){
   if(Q.i>=Q.L.length){stage.dataset.c='f';setBig(Q.ok>=7?'好':'加油');$('#txt').innerHTML=`<p class="es">${Q.ok} de 10. ${Q.ok>=7?'好 (hǎo), ¡muy bien!':'加油 (jiāyóu), ¡ánimo!'}</p><p class="why">Las que has fallado volverán a salir en la próxima ronda.</p>`;ctl('');show(scene({s:'我',m:'',v:Q.ok>=7?'跳舞':'学习',o:'',q:1}));$('#side').innerHTML='<p class="sc">Ronda terminada</p><button class="go" data-a="again">Otra ronda</button>';Q.done=0;Q.w={hz:''};return}
-  const w=Q.w=Q.L[Q.i],L=w.t==='v'?V:N;Q.done=false;const near={打扫:['做'],看:['读','想'],读:['看','学习'],学习:['写','读','工作'],做:['学习'],要:['想','喜欢'],喜欢:['爱','要','有'],爱:['喜欢'],来:['走','去'],去:['走','回'],回:['走','去'],站:['等'],玩:['踢'],拿:['有'],有:['拿'],咖啡:['杯子','茶'],杯子:['咖啡'],茶:['咖啡']}[w.hz]||[];
+  const w=Q.w=Q.L[Q.i],L=w.t==='v'?V:N;Q.done=false;const near={上:['爬'],爬:['上'],抱:['爱','有'],摸:['抱'],切:['做','做饭'],做饭:['做','切'],借:['拿','还','给'],还:['给','借'],给:['还','借'],接:['拿'],拿:['接','带','有'],带:['拿'],擦:['洗'],洗:['擦','洗澡'],洗澡:['洗'],刷牙:['洗'],戴:['穿'],穿:['戴','脱'],脱:['穿'],用:['玩'],喂:['给'],种:['浇'],浇:['种'],滑冰:['滑雪'],滑雪:['滑冰'],休息:['躺','睡觉','坐'],躺:['睡觉','休息'],睡觉:['躺','做梦'],做梦:['睡觉'],散步:['走'],走:['散步'],教:['说'],聊天:['说'],说:['聊天'],上课:['学习'],考试:['学习','写'],钟:['手表'],手表:['钟'],本子:['书','字典'],字典:['书'],书:['本子','字典'],汤:['米饭','面条'],果汁:['水','可乐'],可乐:['果汁'],出租车:['车'],车:['出租车'],公共汽车:['车'],饭店:['商店','超市'],超市:['商店'],商店:['超市','饭店'],运动:['跳'],跳绳:['跳'],跳:['跳绳'],转圈:['跳舞'],跳舞:['转圈'],害怕:['哭'],生气:['哭'],打扫:['做'],看:['读','想'],读:['看','学习'],学习:['写','读','工作'],做:['学习'],要:['想','喜欢'],喜欢:['爱','要','有'],爱:['喜欢'],来:['走','去'],去:['走','回'],回:['走','去'],站:['等'],玩:['踢'],拿:['有'],有:['拿'],咖啡:['杯子','茶'],杯子:['咖啡'],茶:['咖啡']}[w.hz]||[];
   Q.op=shuf([w,...shuf(L.filter(x=>x!==w&&!near.includes(x.hz))).slice(0,3)]);
   stage.dataset.c=w.t==='v'?'v':'o';setBig('？');$('#txt').innerHTML=`<p class="es">${w.t==='v'?'¿Qué está haciendo?':'¿Qué es esto?'}</p><p class="why">Mira la escena y elige la palabra.</p>`;ctl(BP());
   const c=w.t==='v'?exV(w):0;show(c?scene({...c,m:'',s:c.s.length>1?'她':c.s,q:1,ask:false,t:''}):nounScene(w,1));
@@ -788,7 +1029,7 @@ function answer(i){if(Q.done)return;Q.done=true;const w=Q.w,ok=Q.op[i]===w;if(ok
   $$('[data-q]').forEach((b,j)=>{if(Q.op[j]===w)b.className='y';else if(j===i)b.className='n'});$('#msg').textContent=`${ok?'¡Correcto!':'Era'} ${w.hz} (${w.py}): ${w.es}.${ok?'':' '+Q.op[i].hz+' es «'+Q.op[i].es.split(/[;,(]/)[0].trim()+'».'}`;$('[data-a=nextq]').hidden=false;setBig(w.hz);say(w.hz)}
 function go(m){mode=m;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#side').scrollTop=0;
   if(m==='v'||m==='n'){list();word()}else if(m==='f'){builder();phrase()}else newQuiz()}
-const step=d=>{if(mode==='v')iv=(iv+d+50)%50;else if(mode==='n')iN=(iN+d+50)%50;else return;word();const e=$(`.ti[data-i="${mode==='v'?iv:iN}"]`),s=$('#side');if(e&&innerWidth>900)s.scrollTo({top:e.offsetTop-s.offsetTop-160,behavior:calm?'auto':'smooth'});else if(e){const l=$('.lst');l.scrollTo({left:e.offsetLeft-l.offsetLeft-120,behavior:calm?'auto':'smooth'})}};
+const step=d=>{if(mode==='v')iv=(iv+d+V.length)%V.length;else if(mode==='n')iN=(iN+d+N.length)%N.length;else return;word();const e=$(`.ti[data-i="${mode==='v'?iv:iN}"]`),s=$('#side');if(e&&innerWidth>900)s.scrollTo({top:e.offsetTop-s.offsetTop-160,behavior:calm?'auto':'smooth'});else if(e){const l=$('.lst');l.scrollTo({left:e.offsetLeft-l.offsetLeft-120,behavior:calm?'auto':'smooth'})}};
 /* eventos */
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.m)};
 stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

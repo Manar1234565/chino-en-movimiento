@@ -6,8 +6,8 @@ Web interactiva en español para empezar a hablar chino mandarín, con estética
 
 ## Qué incluye
 
-- **50 verbos** que un niño piloto actúa en pantalla
-- **50 nombres** ilustrados, casi todos con su clasificador
+- **100 verbos** que un niño piloto actúa en pantalla
+- **100 nombres** ilustrados, casi todos con su clasificador
 - **Constructor de frases** con pinyin, audio y traducción, que la escena representa
 - **Monitor de tonos** que dibuja la melodía de cada palabra
 - **Repaso** tipo test que vuelve a sacar las palabras falladas
